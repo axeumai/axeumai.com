@@ -86,7 +86,7 @@ export function Contact() {
           </p>
         </div>
 
-        <form className="plate p-8 sm:p-10" onSubmit={handleSubmit} noValidate>
+        <form className="border border-border bg-card p-8 sm:p-10" onSubmit={handleSubmit} noValidate>
           <div className="grid gap-6 sm:grid-cols-2">
             <Field label="Name" name="name" required />
             <Field label="Organization" name="organization" required />
@@ -104,7 +104,7 @@ export function Contact() {
                 id="intent"
                 name="intent"
                 defaultValue={INTENTS[0]}
-                className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary/60"
+                className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-copper-line"
               >
                 {INTENTS.map((i) => (
                   <option key={i} value={i}>
@@ -126,7 +126,7 @@ export function Contact() {
                 rows={4}
                 maxLength={4000}
                 placeholder="Where consequential action executes today, and who has to rely on the record."
-                className="mt-2 w-full resize-none border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/60"
+                className="mt-2 w-full resize-none border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-copper-line"
               />
             </div>
           </div>
@@ -160,7 +160,7 @@ export function Contact() {
                 autoComplete="tel"
                 maxLength={32}
                 placeholder="(555) 123-4567"
-                className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary/60"
+                className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-copper-line"
               />
             </div>
 
@@ -171,7 +171,7 @@ export function Contact() {
                 type="checkbox"
                 checked={smsConsent}
                 onChange={(e) => setSmsConsent(e.target.checked)}
-                className="mt-1 size-4 shrink-0 accent-[var(--copper,#C49A6C)]"
+                className="mt-1 size-4 shrink-0 accent-[var(--copper-ink)]"
               />
               <label
                 htmlFor="optin-sms-consent"
@@ -196,7 +196,7 @@ export function Contact() {
                 required
                 checked={terms}
                 onChange={(e) => setTerms(e.target.checked)}
-                className="mt-1 size-4 shrink-0 accent-[var(--copper,#C49A6C)]"
+                className="mt-1 size-4 shrink-0 accent-[var(--copper-ink)]"
               />
               <label
                 htmlFor="optin-terms-consent"
@@ -205,14 +205,14 @@ export function Contact() {
                 By checking, I accept the{" "}
                 <Link
                   to="/terms"
-                  className="text-copper underline decoration-primary/50 decoration-1 underline-offset-4 transition-colors hover:text-foreground"
+                  className="text-copper underline decoration-copper decoration-1 underline-offset-4 transition-colors hover:text-foreground"
                 >
                   Terms of Use
                 </Link>{" "}
                 &amp;{" "}
                 <Link
                   to="/privacy"
-                  className="text-copper underline decoration-primary/50 decoration-1 underline-offset-4 transition-colors hover:text-foreground"
+                  className="text-copper underline decoration-copper decoration-1 underline-offset-4 transition-colors hover:text-foreground"
                 >
                   Privacy Policy
                 </Link>
@@ -224,8 +224,7 @@ export function Contact() {
           <button
             type="submit"
             disabled={pending || submitted || !terms}
-            className="group mt-8 inline-flex items-center gap-3 px-6 py-4 font-mono text-[0.75rem] uppercase tracking-[0.18em] text-primary-foreground disabled:cursor-not-allowed disabled:opacity-70"
-            style={{ backgroundImage: "var(--gradient-seal)" }}
+            className="group mt-8 inline-flex items-center gap-3 bg-cta px-6 py-4 font-sans text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-cta-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
           >
             {submitted ? "Request registered" : pending ? "Registering…" : "Request access"}
             <span aria-hidden className="transition-transform group-hover:translate-x-1">
@@ -269,7 +268,7 @@ function Field({
         type={type}
         required={required}
         maxLength={255}
-        className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-primary/60"
+        className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-copper-line"
       />
     </div>
   );

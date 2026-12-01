@@ -55,7 +55,7 @@ export function Market() {
     <section id="market" className="rule-top py-24">
       <div className="shell">
         <p className="eyebrow">The Market We Created</p>
-        <h2 className="mt-6 max-w-4xl text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+        <h2 className="mt-6 max-w-4xl type-h2">
           Trust Infrastructure — the evidentiary layer that holds the authoritative record of what
           was executed, by whom, and under what conditions.
         </h2>
@@ -102,8 +102,8 @@ export function Market() {
                   <span
                     className={
                       isAXEUM
-                        ? "copper-text text-2xl font-medium tracking-tight sm:text-4xl"
-                        : "text-2xl font-medium tracking-tight text-foreground sm:text-4xl"
+                        ? "text-copper text-2xl font-semibold tracking-tight sm:text-4xl"
+                        : "type-h3 text-foreground sm:text-4xl"
                     }
                   >
                     {row.a}
@@ -132,7 +132,7 @@ export function Market() {
       </div>
 
       {/* Universes */}
-      <div className="relative mt-24 overflow-hidden border-y border-border">
+      <div className="on-slate relative mt-24 overflow-hidden">
         <img
           src={autonomy}
           alt="Night aerial view of automated infrastructure and machine-to-machine data corridors"
@@ -145,24 +145,24 @@ export function Market() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, oklch(0.155 0.012 250 / 92%) 0%, oklch(0.155 0.012 250 / 78%) 100%)",
+              "linear-gradient(180deg, rgb(38 45 51 / 92%) 0%, rgb(38 45 51 / 80%) 100%)",
           }}
         />
         <div className="shell relative py-24">
           <p className="eyebrow">The Markets It Consolidates and Improves</p>
-          <h2 className="mt-6 max-w-3xl text-2xl font-medium leading-snug tracking-tight sm:text-3xl">
+          <h2 className="mt-6 max-w-3xl type-h2">
             The autonomous economy is a condition, not a sector: consequential action executed by
             systems rather than authorized by people.
           </h2>
           <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
             {UNIVERSES.map((u) => (
-              <article key={u.n} className="bg-surface/90 p-8 backdrop-blur-sm">
+              <article key={u.n} className="bg-surface/90 p-8">
                 <span className="font-mono text-[0.7rem] text-copper">{u.n}</span>
-                <h3 className="mt-4 text-lg font-medium tracking-tight text-foreground">{u.t}</h3>
+                <h3 className="mt-4 type-h3 text-foreground">{u.t}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{u.d}</p>
               </article>
             ))}
-            <div className="flex items-center bg-surface/60 p-8">
+            <div className="flex items-center bg-surface/70 p-8">
               <p className="text-base leading-relaxed text-foreground">
                 One registry, horizontal across all five — because the flaw is identical in each:{" "}
                 <span className="text-primary">

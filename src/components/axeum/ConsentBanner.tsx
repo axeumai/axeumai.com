@@ -59,7 +59,7 @@ export function ConsentBanner() {
             profiling, and we never sell or share this data. See our{" "}
             <Link
               to="/privacy"
-              className="text-copper underline decoration-primary/50 decoration-1 underline-offset-4 transition-colors hover:text-foreground"
+              className="text-copper underline decoration-copper decoration-1 underline-offset-4 transition-colors hover:text-foreground"
             >
               Privacy Policy
             </Link>
@@ -78,8 +78,7 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={() => choose("granted")}
-            className="inline-flex min-h-11 items-center px-5 py-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-primary-foreground"
-            style={{ backgroundImage: "var(--gradient-seal)" }}
+            className="inline-flex min-h-11 items-center bg-cta px-5 py-3 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-cta-foreground transition-opacity hover:opacity-90"
           >
             Accept analytics
           </button>

@@ -5,13 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * AXEUM design system — Brand Identity Package v2.4 canon.
- * Oxide dark theme (AMD-012) as the system substrate, the Green System as the
- * system voice (receipts, verification, live Registry states), and the Copper
- * Spectrum as the brand voice (wordmark, headlines, CTAs). Never split the pairing.
+ * AXEUM design system — Brand Identity v3.1 (COM-007 v3.1.0, §03–§05).
+ * White leads. The Outer Canvas is Architectural White or Nocturne Slate; copper is
+ * the brand and green is the system, and the two are never swapped. The Green System
+ * and the receipt-state palette (RAT-038) exist only inside an Evidentiary Well —
+ * scope an element with `.on-oxide` to get Oxide tokens, `.on-slate` for the dark
+ * Outer Canvas. Never put a receipt-state colour on white, slate or glass.
  */
-
-
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -22,10 +22,9 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-serif: "Cormorant Garamond", Garamond, Georgia, serif;
-  --font-mono: "JetBrains Mono", Consolas, Monaco, monospace;
-
+  --font-mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -50,15 +49,21 @@
   --color-signal: var(--signal);
   --color-seal: var(--seal);
   --color-copper: var(--copper);
-  --color-copper-bright: var(--copper-bright);
+  --color-copper-line: var(--copper-line);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
   --color-verdigris: var(--verdigris);
-  --color-leaf-completed: var(--leaf-fired-completed);
-  --color-leaf-partial: var(--leaf-partial);
-  --color-leaf-adverse: var(--leaf-fired-adverse);
-  --color-leaf-absence: var(--leaf-absence-red);
-  --color-leaf-dormant: var(--leaf-dormant-grey);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-error: var(--error-burgundy);
+  --color-leaf-completed: var(--verification-green);
+  --color-leaf-partial: var(--alert-amber);
+  --color-leaf-adverse: var(--adverse-slate);
+  --color-leaf-absence: var(--gap-red);
+  --color-leaf-dormant: var(--inapplicable-grey);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -78,92 +83,142 @@
 :root {
   --radius: 0.25rem;
 
-  /* Oxide dark theme (AMD-012) — system substrate */
+  /* Brand voice — white, slate, steel, copper (COM-007 §03) */
+  --architectural-white: #f5f5f7;
+  --nocturne-slate: #262d33;
+  --aethel-slate: #404c56;
+  --ironclad-grey: #8e9398;
+  --steel-light: #e4e8ec;
+  --steel-mid: #b8c1ca;
+  --steel-dark: #586570;
+  --hairline: #d9dee3;
+  --sovereign-copper: #b27b5c;
+  --satin-sand: #e2ba9e;
+  --ink: #161c22;
+  --copper-ink: #986447;
+
+  /* System voice — Oxide only */
   --oxide: #04100d;
   --oxide-deep: #020907;
   --oxide-raised: #0a1c17;
+  --oxide-edge: #1f3931;
   --oxide-line: #ffffff1c;
-
-  --background: var(--oxide);
-  --foreground: #f8f5f1; /* Ivory */
-  --surface: #071612;
-  --surface-foreground: #f8f5f1;
-  --card: #081a15;
-  --card-foreground: #f8f5f1;
-  --popover: #081a15;
-  --popover-foreground: #f8f5f1;
-
-  /* System voice — the Green System */
-  --primary: #00c391; /* Witness Green */
-  --primary-foreground: #04100d;
-  --seal: #00c391;
-  --signal: #00e9a5; /* Witness Glow */
+  --witness-green: #00c391;
+  --witness-glow: #00e9a5;
   --verdigris: #169b86;
 
-  /* Brand voice — the Copper Spectrum */
-  --copper: #e3c7a3;
-  --copper-bright: #e8c9a0; /* Polished Copper */
-  --copper-conductor: #c79169;
-  --copper-raw: #b87333;
+  /* State voice (RAT-038) — Oxide only, always with a glyph and a label */
+  --verification-green: #4a7c59;
+  --alert-amber: #d4a04a;
+  --adverse-slate: #49709c;
+  --gap-red: #c0392b;
+  --inapplicable-grey: #8a847c;
 
-  /* Receipt Leaf-State Palette (AMD-013) */
-  --leaf-fired-completed: #00c391;
-  --leaf-partial: #d4a04a;
-  --leaf-fired-adverse: #49709c;
-  --leaf-absence-red: #c0392b;
-  --leaf-dormant-grey: #8a847c;
+  /* Interface status (STAGED 2026-12-01) and error voice — light grounds only */
+  --success: #417151;
+  --warning: #bc8629; /* fill, border or icon only */
+  --warning-text: #7a5410;
+  --error-burgundy: #8b3a3a;
 
-  --secondary: #132923;
-  --secondary-foreground: #f8f5f1;
-  --muted: #11231e;
-  --muted-foreground: #b6ad9f;
-  --accent: #00c391;
-  --accent-foreground: #f8f5f1;
-  --destructive: #c0392b;
-  --destructive-foreground: #f8f5f1;
+  /* Semantic tokens — default ground is Architectural White */
+  --background: var(--architectural-white);
+  --foreground: var(--nocturne-slate);
+  --surface: var(--architectural-white);
+  --surface-foreground: var(--nocturne-slate);
+  --card: var(--architectural-white);
+  --card-foreground: var(--nocturne-slate);
+  --popover: var(--architectural-white);
+  --popover-foreground: var(--nocturne-slate);
 
-  --border: #1f3931;
-  --input: #1e332c;
-  --ring: #00c391;
+  --primary: var(--copper-ink);
+  --primary-foreground: var(--ink);
+  --seal: var(--copper-ink);
+  --signal: var(--copper-ink);
 
-  --chart-1: #00c391;
-  --chart-2: #00e9a5;
-  --chart-3: #d4a574;
-  --chart-4: #c49a6c;
-  --chart-5: #8a847c;
+  --copper: var(--copper-ink); /* copper-coloured text */
+  --copper-line: var(--sovereign-copper); /* lines, brackets, the Conductor's Line */
+  --cta: var(--sovereign-copper);
+  --cta-foreground: var(--ink); /* white on copper fails (3.28:1) and is not used */
 
-  --sidebar: #061410;
-  --sidebar-foreground: #f8f5f1;
-  --sidebar-primary: #00c391;
-  --sidebar-primary-foreground: #04100d;
-  --sidebar-accent: #132923;
-  --sidebar-accent-foreground: #f8f5f1;
-  --sidebar-border: #1f3931;
-  --sidebar-ring: #00c391;
+  --secondary: var(--steel-light);
+  --secondary-foreground: var(--nocturne-slate);
+  --muted: var(--steel-light);
+  --muted-foreground: var(--steel-dark);
+  --accent: var(--steel-light);
+  --accent-foreground: var(--ink);
+  --destructive: var(--error-burgundy);
+  --destructive-foreground: var(--architectural-white);
 
-  /* Composites */
-  --gradient-seal: linear-gradient(135deg, #00e9a5 0%, #169b86 100%);
-  --gradient-copper: linear-gradient(135deg, #e8c9a0 0%, #b87333 100%);
-  --gradient-substrate: radial-gradient(
-      120% 90% at 80% 0%,
-      color-mix(in oklab, #00c391 16%, transparent) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      80% 60% at 100% 100%,
-      color-mix(in oklab, #e3c7a3 12%, transparent) 0%,
-      transparent 68%
-    ),
-    radial-gradient(90% 70% at 0% 100%, #02090780 0%, transparent 65%);
-  --shadow-seal: 0 0 0 1px color-mix(in oklab, #00c391 22%, transparent),
-    0 30px 80px -30px color-mix(in oklab, #00c391 26%, transparent);
-  --shadow-plate: 0 1px 0 0 #ffffff0f inset, 0 40px 90px -40px #000000d9;
-  --shadow-copper: 0 0 0 1px color-mix(in oklab, #e3c7a3 26%, transparent),
-    0 30px 80px -30px color-mix(in oklab, #e3c7a3 30%, transparent);
-  --rule: #ffffff14;
+  --border: var(--hairline);
+  --input: var(--ironclad-grey);
+  --ring: var(--copper-ink);
+
+  --chart-1: var(--sovereign-copper);
+  --chart-2: var(--aethel-slate);
+  --chart-3: var(--steel-dark);
+  --chart-4: var(--steel-mid);
+  --chart-5: var(--satin-sand);
+
+  --sidebar: var(--architectural-white);
+  --sidebar-foreground: var(--nocturne-slate);
+  --sidebar-primary: var(--copper-ink);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--steel-light);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--hairline);
+  --sidebar-ring: var(--copper-ink);
+
+  --shadow-plate: 0 1px 0 0 #ffffff0f inset, 0 30px 70px -40px #04100dcc;
+  --rule: var(--hairline);
 }
 
+/* Outer Canvas, dark ground — Nocturne Slate */
+.on-slate {
+  --background: var(--nocturne-slate);
+  --foreground: var(--architectural-white);
+  --surface: var(--aethel-slate);
+  --surface-foreground: var(--architectural-white);
+  --card: var(--aethel-slate);
+  --card-foreground: var(--architectural-white);
+  --primary: var(--satin-sand);
+  --primary-foreground: var(--ink);
+  --copper: var(--satin-sand);
+  --muted: var(--aethel-slate);
+  --muted-foreground: var(--steel-mid);
+  --accent: var(--aethel-slate);
+  --accent-foreground: var(--architectural-white);
+  --border: var(--aethel-slate);
+  --input: var(--ironclad-grey);
+  --ring: var(--satin-sand);
+  --rule: var(--aethel-slate);
+  background-color: var(--nocturne-slate);
+  color: var(--architectural-white);
+}
 
+/* Plane 3 — the Evidentiary Well. Receipt state, live telemetry. No marketing copy. */
+.on-oxide {
+  --background: var(--oxide);
+  --foreground: var(--architectural-white);
+  --surface: var(--oxide-raised);
+  --surface-foreground: var(--architectural-white);
+  --card: var(--oxide-raised);
+  --card-foreground: var(--architectural-white);
+  --primary: var(--witness-green);
+  --primary-foreground: var(--oxide);
+  --seal: var(--witness-green);
+  --signal: var(--witness-glow);
+  --copper: var(--satin-sand);
+  --muted: var(--oxide-raised);
+  --muted-foreground: var(--steel-mid);
+  --accent: var(--oxide-raised);
+  --accent-foreground: var(--architectural-white);
+  --border: var(--oxide-edge);
+  --input: var(--oxide-edge);
+  --ring: var(--witness-green);
+  --rule: var(--oxide-line);
+  background-color: var(--oxide);
+  color: var(--architectural-white);
+}
 
 @layer base {
   * {
@@ -176,26 +231,53 @@
 
   body {
     background-color: var(--color-background);
-    background-image: var(--gradient-substrate);
-    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv01";
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--primary) 28%, transparent);
+    background: color-mix(in oklab, var(--sovereign-copper) 30%, transparent);
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Type scale (COM-007 §04, web) ---------- */
+
+@utility type-h1 {
+  font-size: clamp(1.9375rem, 1.35rem + 2.4vw, 3.0625rem); /* 31–49px */
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+@utility type-h2 {
+  font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.125rem); /* 26–34px */
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+@utility type-h3 {
+  font-size: 1.1875rem; /* 19px */
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  font-weight: 600;
+}
+
+@utility type-lede {
+  font-size: 1.15625rem; /* 18.5px */
+  line-height: 1.62;
 }
 
 /* ---------- Utilities ---------- */
@@ -209,8 +291,8 @@
 
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-muted-foreground);
 }
@@ -220,60 +302,17 @@
 }
 
 @utility plate {
-  background: linear-gradient(180deg, var(--oxide-raised) 0%, var(--oxide-deep) 100%);
-
+  background: var(--oxide-raised);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-plate);
 }
 
-@utility seal-text {
-  background: var(--gradient-seal);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 @utility copper-text {
-  background: var(--gradient-copper);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility copper-plate {
-  background: var(--gradient-copper);
-  color: #2a1a0d;
-}
-
-@utility grid-etch {
-  background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
-  background-size: 72px 72px;
+  color: var(--color-copper);
 }
 
 @utility redact {
   font-family: var(--font-mono);
-  color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+  color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
   letter-spacing: 0.05em;
-}
-
-@keyframes seal-pulse {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.35);
-  }
-}
-
-@utility live-dot {
-  display: inline-block;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 9999px;
-  background: var(--color-signal);
-  animation: seal-pulse 2.4s ease-in-out infinite;
 }

@@ -21,33 +21,33 @@ export function LegalPage({
 }) {
   return (
     <div className="shell py-16 sm:py-24">
-      <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-primary">
+      <p className="eyebrow text-copper">
         Axeum Legal
       </p>
-      <h1 className="mt-4 font-serif text-[clamp(2rem,5vw,3.25rem)] font-semibold uppercase leading-[1.05] tracking-[0.06em] text-foreground">
+      <h1 className="type-h1 mt-4 text-foreground">
         {title}
       </h1>
       <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
         Effective: {effective}
       </p>
-      <span className="mt-6 block h-[2px] w-40 bg-copper" aria-hidden />
+      <span className="mt-6 block h-[2px] w-40 bg-copper-line" aria-hidden />
 
       <div className="legal-body mt-10 max-w-3xl space-y-6 font-sans text-[0.95rem] leading-relaxed text-muted-foreground">
         {children}
       </div>
 
       <div className="rule-top mt-14 max-w-3xl pt-8">
-        <h2 className="font-serif text-lg font-semibold uppercase tracking-[0.12em] text-foreground">
+        <h2 className="type-h3 text-foreground">
           Contact
         </h2>
         <address className="mt-4 space-y-1 font-sans text-[0.95rem] not-italic leading-relaxed text-muted-foreground">
           <span className="block text-foreground">{AXEUM_ADDRESS.name}</span>
           <span className="block">{AXEUM_ADDRESS.street}</span>
           <span className="block">{AXEUM_ADDRESS.city}</span>
-          <a href={AXEUM_ADDRESS.phoneHref} className="block text-primary hover:underline">
+          <a href={AXEUM_ADDRESS.phoneHref} className="block text-copper underline-offset-4 hover:underline">
             {AXEUM_ADDRESS.phone}
           </a>
-          <a href={`mailto:${email}`} className="block text-primary hover:underline">
+          <a href={`mailto:${email}`} className="block text-copper underline-offset-4 hover:underline">
             {email}
           </a>
         </address>
@@ -58,7 +58,7 @@ export function LegalPage({
 
 export function LegalH2({ children }: { children: ReactNode }) {
   return (
-    <h2 className="pt-6 font-serif text-xl font-semibold uppercase tracking-[0.1em] text-foreground">
+    <h2 className="type-h3 pt-6 text-foreground">
       {children}
     </h2>
   );
@@ -68,7 +68,7 @@ export function LegalList({ items }: { items: ReactNode[] }) {
   return (
     <ul className="space-y-2 pl-5">
       {items.map((item, i) => (
-        <li key={i} className="list-disc marker:text-copper">
+        <li key={i} className="list-disc marker:text-copper-line">
           {item}
         </li>
       ))}

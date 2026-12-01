@@ -40,7 +40,7 @@ export function HonorSystem() {
     <section id="honor-system" className="rule-top py-24">
       <div className="shell">
         <p className="eyebrow">The Honor System</p>
-        <h2 className="mt-6 max-w-4xl text-3xl font-medium leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+        <h2 className="mt-6 max-w-4xl type-h2">
           Every log in the modern stack is written by the party whose conduct is in question.
         </h2>
 
@@ -74,7 +74,7 @@ export function HonorSystem() {
         <div className="mt-8 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
           {COSTS.map((c) => (
             <article key={c.title} className="bg-surface p-8">
-              <h3 className="text-lg font-medium tracking-tight text-foreground">{c.title}</h3>
+              <h3 className="type-h3 text-foreground">{c.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
             </article>
           ))}
@@ -82,7 +82,7 @@ export function HonorSystem() {
 
         <div
           className="mt-12 border-l-2 p-8 sm:p-10"
-          style={{ borderColor: "var(--color-primary)", background: "oklch(0.795 0.135 74 / 6%)" }}
+          style={{ borderColor: "var(--color-copper-line)", background: "var(--color-muted)" }}
         >
           <p className="text-xl font-medium leading-snug tracking-tight text-foreground sm:text-2xl">
             Liability without attribution is uninsurable.
@@ -123,8 +123,8 @@ export function Definition() {
     <section id="what-axeum-is" className="rule-top py-24">
       <div className="shell grid gap-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="eyebrow">What <span className="text-copper">AXEUM</span> Is</p>
-          <h2 className="mt-6 text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+          <p className="eyebrow">What AXEUM Is</p>
+          <h2 className="mt-6 type-h2">
             We register each action — and the ownership and conditions of that action — at the moment
             it occurs.
           </h2>
@@ -145,8 +145,7 @@ export function Definition() {
             </p>
             <p>
               In commercial terms: we sell a seller the ability to identify success and failure
-              within their workflow — and we stand as the third-party witness their buyer can rely
-              on.
+              within their workflow — and we stand as the witness their buyer can rely on.
             </p>
             <p className="text-lg text-foreground">
               The product is the witness. Faster settlement, collapsed audit cost, resistance to
@@ -156,7 +155,7 @@ export function Definition() {
         </div>
 
         <div>
-          <p className="eyebrow">What <span className="text-copper">AXEUM</span> Is Not</p>
+          <p className="eyebrow">What AXEUM Is Not</p>
           <ul className="mt-6 divide-y divide-border border-y border-border">
             {NOTS.map((n) => (
               <li key={n.t} className="py-5">

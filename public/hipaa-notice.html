@@ -9,20 +9,22 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --copper: #D4A574;
-      --copper-conductor: #C49A6C;
-      --obsidian: #1A1A1A;
-      --graphite: #2D2D2D;
-      --ivory: #FAF8F5;
-      --warm-white: #F5F2ED;
-      --stone: #E5E2DD;
-      --copper-ghost: rgba(212, 165, 116, 0.06);
-      --font-display: 'Cormorant Garamond', Garamond, Georgia, serif;
-      --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-      --font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
+      --architectural-white: #F5F5F7;
+      --nocturne-slate: #262D33;
+      --aethel-slate: #404C56;
+      --steel-light: #E4E8EC;
+      --steel-mid: #B8C1CA;
+      --steel-dark: #586570;
+      --hairline: #D9DEE3;
+      --sovereign-copper: #B27B5C;
+      --satin-sand: #E2BA9E;
+      --ink: #161C22;
+      --copper-ink: #986447;
+      --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -30,33 +32,22 @@
     html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
     body {
-      background: var(--obsidian);
-      color: var(--warm-white);
-      font-family: var(--font-body);
-      font-weight: 300;
+      background: var(--architectural-white);
+      color: var(--nocturne-slate);
+      font-family: var(--font-sans);
+      font-weight: 400;
       line-height: 1.7;
     }
 
-    ::selection { background: var(--copper); color: var(--obsidian); }
+    ::selection { background: var(--sovereign-copper); color: var(--ink); }
 
     .page-header {
-      padding: 48px 32px 32px;
+      padding: 32px 32px 24px;
       text-align: center;
-      border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .page-header a {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 1.5rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ivory);
-      text-decoration: none;
-      transition: color 0.3s ease;
-    }
-
-    .page-header a:hover { color: var(--copper); }
+    .page-header img { display: inline-block; height: 44px; width: auto; }
 
     .content {
       max-width: 720px;
@@ -65,21 +56,22 @@
     }
 
     h1 {
-      font-family: var(--font-display);
+      font-family: var(--font-sans);
       font-weight: 600;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      color: var(--ivory);
+      font-size: clamp(1.9375rem, 1.35rem + 2.4vw, 3.0625rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
       margin-bottom: 8px;
     }
 
     .effective-date {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.15em;
+      font-size: 12px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--stone);
-      opacity: 0.5;
-      margin-bottom: 32px;
+      color: var(--steel-dark);
+      margin-bottom: 48px;
     }
 
     .callout {
@@ -88,42 +80,42 @@
       line-height: 1.6;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--copper);
-      border: 1px solid rgba(212, 165, 116, 0.25);
-      background: var(--copper-ghost);
-      border-radius: 4px;
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--sovereign-copper);
+      background: var(--steel-light);
       padding: 16px 20px;
-      margin-bottom: 48px;
     }
 
     h2 {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 1.4rem;
-      color: var(--copper);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      line-height: 1.25;
+      letter-spacing: -0.005em;
+      color: var(--ink);
       margin-top: 48px;
       margin-bottom: 16px;
     }
 
-    p { margin-bottom: 16px; font-size: 0.95rem; color: var(--warm-white); opacity: 0.85; }
+    p { margin-bottom: 16px; font-size: 0.95rem; color: var(--nocturne-slate); }
 
     ul {
       margin-bottom: 16px;
       padding-left: 24px;
       font-size: 0.95rem;
-      color: var(--warm-white);
-      opacity: 0.85;
+      color: var(--nocturne-slate);
     }
 
     ul li { margin-bottom: 8px; }
 
-    a { color: var(--copper); text-decoration: none; transition: opacity 0.3s ease; }
-    a:hover { opacity: 0.7; }
+    a { color: var(--copper-ink); text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s ease; }
+    a:hover { color: var(--ink); }
 
     .footer {
       text-align: center;
       padding: 48px 32px;
-      border-top: 1px solid rgba(212, 165, 116, 0.1);
+      background: var(--nocturne-slate);
     }
 
     .footer-links { margin-bottom: 24px; }
@@ -132,33 +124,33 @@
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.1em;
-      color: var(--stone);
-      opacity: 0.5;
+      color: var(--steel-mid);
+      text-decoration: none;
       margin: 0 16px;
-      transition: all 0.3s ease;
+      transition: color 0.2s ease;
     }
 
-    .footer-links a:hover { color: var(--copper); opacity: 1; }
+    .footer-links a:hover { color: var(--satin-sand); }
 
     .footer-copyright {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--stone);
-      opacity: 0.3;
+      color: var(--steel-mid);
+      margin-bottom: 0;
     }
 
     @media (max-width: 768px) {
       .content { padding: 48px 24px 72px; }
-      .page-header { padding: 32px 24px 24px; }
+      .page-header { padding: 24px 24px 20px; }
     }
   </style>
 </head>
 <body>
 
   <header class="page-header">
-    <a href="/">Axeum</a>
+    <a href="/"><img src="/branding/axeum-lockup-full_on-white_small.svg" alt="AXEUM Registry of Record" width="147" height="44"></a>
   </header>
 
   <main class="content">

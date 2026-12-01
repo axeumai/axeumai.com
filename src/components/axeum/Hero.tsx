@@ -32,7 +32,7 @@ const DIMENSIONS = [
 
 function ReceiptCard() {
   return (
-    <figure className="plate relative overflow-hidden rounded-lg" style={{ boxShadow: "var(--shadow-copper), var(--shadow-plate)" }}>
+    <figure className="plate on-oxide relative overflow-hidden rounded-lg">
       <img
         src={heroSeal}
         alt="Macro photograph of a hardware security module sealing a record"
@@ -45,8 +45,9 @@ function ReceiptCard() {
           <span className="eyebrow">
             Receipt of Record<sup className="align-super text-[0.7em]">™</sup>
           </span>
-          <span className="inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-signal">
-            <span className="live-dot" /> Sealed
+          {/* Seal status is a label, not a colour (COM-007 §03, rule 6). */}
+          <span className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-foreground">
+            Sealed
           </span>
         </div>
 
@@ -80,14 +81,15 @@ function ReceiptCard() {
             </div>
           </div>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-            <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-primary">
-              All applicable checks passed
+            {/* RAT-038: receipt state is Verification Green, on Oxide, with a glyph and a label. */}
+            <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-leaf-completed">
+              <span aria-hidden>✓</span> All applicable checks passed
             </span>
             <a
               href={verifyUrl}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-foreground underline decoration-primary/50 decoration-1 underline-offset-4 transition-colors hover:text-primary"
+              className="group inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-foreground underline decoration-copper decoration-1 underline-offset-4 transition-colors hover:text-copper"
             >
               Verify this receipt
               <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
@@ -104,24 +106,19 @@ function ReceiptCard() {
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="grid-etch pointer-events-none absolute inset-0 opacity-70" aria-hidden />
       <div className="shell relative grid items-center gap-16 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
         <div>
           <p className="eyebrow">Trust Infrastructure · The record layer</p>
-          <h1 className="mt-6 text-4xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            <span className="text-copper">
-              AXEUM<sup className="align-super text-[0.4em]">™</sup>
-            </span>{" "}
-            is the{" "}
-            <span className="seal-text">
-              Registry of Record<sup className="align-super text-[0.4em]">™</sup>
-            </span>{" "}
-            for the autonomous
-            economy.
+          <h1 className="type-h1 mt-6 text-foreground">
+            AXEUM<sup className="align-super text-[0.4em]">™</sup> is the{" "}
+            Registry of{" "}
+            <span className="border-b-2 border-copper-line">Record</span>
+            <sup className="align-super text-[0.4em]">™</sup>{" "}
+            for the autonomous economy.
           </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          <p className="type-lede mt-8 max-w-xl text-muted-foreground">
             Every system in the modern stack is the sole witness to its own actions.{" "}
-            <span className="text-copper">AXEUM removes the actor as witness.</span>
+            <span className="text-foreground">AXEUM removes the actor as witness.</span>
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -129,8 +126,7 @@ export function Hero() {
               href={verifyUrl}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-3 px-6 py-4 font-mono text-[0.75rem] uppercase tracking-[0.18em] text-primary-foreground"
-              style={{ backgroundImage: "var(--gradient-seal)" }}
+              className="group inline-flex items-center gap-3 bg-cta px-6 py-4 font-sans text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-cta-foreground transition-opacity hover:opacity-90"
             >
               Watch a real receipt verify — no account required
               <span aria-hidden className="transition-transform group-hover:translate-x-1">
@@ -139,9 +135,9 @@ export function Hero() {
             </a>
             <a
               href="#what-axeum-is"
-              className="inline-flex items-center gap-2 border border-border px-6 py-4 font-mono text-[0.75rem] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+              className="inline-flex items-center gap-2 border border-input px-6 py-4 font-sans text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-foreground transition-colors hover:border-copper-line"
             >
-              What <span className="text-copper">AXEUM</span> is
+              What AXEUM is
             </a>
           </div>
         </div>

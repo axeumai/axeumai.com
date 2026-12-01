@@ -16,7 +16,7 @@ const NAV = [
 ];
 
 const navLinkClass =
-  "font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground";
+  "font-sans text-[0.78rem] font-medium uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-foreground";
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
@@ -24,14 +24,14 @@ export function SiteNav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-xl">
       <div className="shell flex h-16 items-center justify-between gap-6">
-        <Link to="/" hash="top" className="flex items-center gap-3">
-          <span className="font-serif text-[1.15rem] font-semibold uppercase tracking-[0.15em] text-copper">
-            AXEUM<sup className="ml-0.5 align-super text-[0.5em] tracking-normal">™</sup>
-          </span>
-          <span className="hidden h-4 w-px bg-border sm:block" />
-          <span className="hidden font-sans text-[0.62rem] font-light uppercase tracking-[0.22em] text-copper-bright sm:block">
-            Registry of Record<sup className="align-super text-[0.7em]">™</sup>
-          </span>
+        <Link to="/" hash="top" className="flex items-center" aria-label="AXEUM — Registry of Record">
+          <img
+            src="/branding/axeum-lockup-full_on-white_small.svg"
+            alt="AXEUM Registry of Record"
+            width={147}
+            height={44}
+            className="h-11 w-auto"
+          />
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
@@ -47,7 +47,7 @@ export function SiteNav() {
             href="https://verify.axeumai.com/RCP-mt05uoxo-6340c2af44b9f5ed"
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center gap-2 border border-primary/40 bg-primary/10 px-4 py-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-primary transition-colors hover:bg-primary/20"
+            className="group inline-flex items-center gap-2 bg-cta px-4 py-2.5 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-cta-foreground transition-opacity hover:opacity-90"
           >
             Verify a receipt
             <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
@@ -96,18 +96,18 @@ export function SiteNav() {
 
 export function SiteFooter() {
   return (
-    <footer className="rule-top mt-8 py-16">
+    <footer className="on-slate mt-8 py-16">
       <div className="shell">
         <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-serif text-lg font-semibold uppercase tracking-[0.15em] text-copper">
-              AXEUM<sup className="ml-0.5 align-super text-[0.5em] tracking-normal">™</sup>
-            </p>
-            <span className="mt-3 block h-[2px] w-40 bg-copper" aria-hidden />
-            <p className="mt-3 font-sans text-[0.68rem] font-light uppercase tracking-[0.22em] text-copper-bright">
-              Registry of Record<sup className="align-super text-[0.7em]">™</sup>
-            </p>
-            <address className="mt-5 space-y-1 font-mono text-[0.7rem] uppercase not-italic tracking-[0.14em] text-muted-foreground">
+            <img
+              src="/branding/axeum-lockup-full_on-nocturne.svg"
+              alt="AXEUM Registry of Record"
+              width={220}
+              height={64}
+              className="h-16 w-auto"
+            />
+            <address className="mt-6 space-y-1 font-mono text-[0.7rem] uppercase not-italic tracking-[0.14em] text-muted-foreground">
               <span className="block">{AXEUM_ADDRESS.street}</span>
               <span className="block">{AXEUM_ADDRESS.city}</span>
               <a

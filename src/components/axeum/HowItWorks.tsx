@@ -64,7 +64,7 @@ export function HowItWorks() {
     <section id="how-it-works" className="rule-top py-24">
       <div className="shell">
         <p className="eyebrow">How It Works</p>
-        <h2 className="mt-6 max-w-3xl text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+        <h2 className="mt-6 max-w-3xl type-h2">
           Sealed in hardware. Chained in public. Checkable by anyone.
         </h2>
 
@@ -72,13 +72,13 @@ export function HowItWorks() {
           {STEPS.map((s) => (
             <article key={s.n} className="bg-surface p-8">
               <span className="font-mono text-[0.7rem] text-copper">{s.n}</span>
-              <h3 className="mt-4 text-lg font-medium tracking-tight text-foreground">{s.t}</h3>
+              <h3 className="mt-4 type-h3 text-foreground">{s.t}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
             </article>
           ))}
         </div>
 
-        <p className="mt-10 text-xl font-medium leading-snug tracking-tight text-copper sm:text-2xl">
+        <p className="mt-10 text-xl font-semibold leading-snug tracking-tight text-copper sm:text-2xl">
           We call this the Witness Inversion.
         </p>
 
@@ -98,7 +98,7 @@ export function Engage() {
     <section id="engage" className="rule-top py-24">
       <div className="shell">
         <p className="eyebrow">Ways to Engage</p>
-        <h2 className="mt-6 max-w-3xl text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+        <h2 className="mt-6 max-w-3xl type-h2">
           Three motions. One record.
         </h2>
 
@@ -107,8 +107,8 @@ export function Engage() {
             <article key={m.title} className="bg-surface p-8 sm:p-10">
               <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
                 <div>
-                  <p className="eyebrow text-primary">{m.kicker}</p>
-                  <h3 className="mt-4 text-2xl font-medium tracking-tight text-foreground">
+                  <p className="eyebrow text-copper">{m.kicker}</p>
+                  <h3 className="mt-4 type-h3 text-foreground">
                     {m.title}
                   </h3>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground">{m.body}</p>
@@ -152,7 +152,7 @@ export function Engage() {
 
 export function RunningToday() {
   return (
-    <section id="running-today" className="relative overflow-hidden border-y border-border">
+    <section id="running-today" className="on-slate relative overflow-hidden">
       <img
         src={registry}
         alt="A dark data center corridor lined with racks"
@@ -165,15 +165,15 @@ export function RunningToday() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, oklch(0.155 0.012 250 / 95%) 0%, oklch(0.155 0.012 250 / 70%) 100%)",
+            "linear-gradient(90deg, rgb(38 45 51 / 95%) 0%, rgb(38 45 51 / 72%) 100%)",
         }}
       />
       <div className="shell relative py-24">
         <p className="eyebrow">Running Today</p>
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
-            <p className="text-5xl font-medium tracking-tight text-foreground sm:text-7xl">
-              1,234,443<span className="copper-text">+</span>
+            <p className="text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
+              1,234,443<span className="text-copper">+</span>
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
               production receipts sealed at our founding validation site — each one independently
@@ -189,7 +189,7 @@ export function RunningToday() {
               href="https://verify.axeumai.com/RCP-mt05uoxo-6340c2af44b9f5ed"
               target="_blank"
               rel="noreferrer"
-              className="group mt-8 inline-flex items-center gap-2 border border-primary/40 bg-primary/10 px-5 py-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-primary transition-colors hover:bg-primary/20"
+              className="group mt-8 inline-flex items-center gap-2 bg-cta px-5 py-3 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-cta-foreground transition-opacity hover:opacity-90"
             >
               Verify a production receipt
               <span aria-hidden className="transition-transform group-hover:translate-x-0.5">

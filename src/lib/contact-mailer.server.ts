@@ -70,7 +70,7 @@ export async function sendContactEmail(d: ContactSubmission): Promise<void> {
     : "No — did not opt in to SMS";
 
   const html = `<div style="font:14px/1.6 -apple-system,Segoe UI,sans-serif;color:#111827">
-    <p style="margin:0 0 4px;font:12px/1.5 monospace;letter-spacing:.16em;text-transform:uppercase;color:#C49A6C">Engage the Registry</p>
+    <p style="margin:0 0 4px;font:12px/1.5 monospace;letter-spacing:.16em;text-transform:uppercase;color:#986447">Engage the Registry</p>
     <h2 style="margin:0 0 20px;font:600 20px/1.3 Georgia,serif">New inquiry from ${esc(d.name)}</h2>
     <table cellpadding="0" cellspacing="0" style="border-collapse:collapse">
       ${row("Name", d.name)}
@@ -81,7 +81,7 @@ export async function sendContactEmail(d: ContactSubmission): Promise<void> {
       ${row("SMS consent", consentLine)}
     </table>
     <p style="margin:24px 0 6px;font:12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase;color:#6b7280">Domain &amp; workflow</p>
-    <div style="white-space:pre-wrap;border-left:3px solid #C49A6C;padding:8px 0 8px 14px">${esc(d.workflow) || "&mdash;"}</div>
+    <div style="white-space:pre-wrap;border-left:3px solid #986447;padding:8px 0 8px 14px">${esc(d.workflow) || "&mdash;"}</div>
     <p style="margin:28px 0 0;font:12px/1.6 monospace;color:#9ca3af">Sent by the axeumai.com contact form. Reply directly to reach the sender.</p>
   </div>`;
 
