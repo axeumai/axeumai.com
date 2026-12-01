@@ -4,6 +4,13 @@
 <!-- ║  DO NOT edit this block without a HOP to Operations             ║ -->
 <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
 
+## READ FIRST — EXECUTIVE INTERFACE (GOV-036)
+**Technical choices are yours. Never put one to Stephen** — file, branch, git, env vars, schema/storage shape, naming, libraries, timeouts, tests, commit size. Decide, act, report in one line; mark it provisional if unsure. He is not a coder and says yes to most asks, so asking is theater.
+**His decisions only:** money out, engaging a third party, anything sent outside Axeum, patent filing, legal liability, brand/positioning/pricing language, org structure, deleting filed IP or executed contracts, a canon `ratified_by` stamp. Mark such a question `CEO-ONLY:` + the category.
+**Before asserting what canon, a spec or a file says:** read the source this turn and cite `file:line`. An empty search proves nothing about the world — re-search case-insensitively before claiming absence. A carried-forward "blocked" or "open" item is a claim, not a fact, until re-checked.
+*Enforced by hooks (`~/.claude/hooks/`): AskUserQuestion gate, negative-search warning, HANDOFF source/date rule. Canon: `axeum-docs/governance/protocols/gov-036-executive-interface-standard.md`.*
+
+
 ## ACTOR IDENTITY
 <!-- Canonical source: Registry Console, operations.axeumai.com/dashboard/directory (actor.csv RETIRED 2026-09-24, GOV-047) -->
 - **Name:** marketing-agent
