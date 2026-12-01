@@ -173,7 +173,7 @@ export function RunningToday() {
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
             <p className="text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
-              1,234,443<span className="text-copper">+</span>
+              1,128,144
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
               production receipts sealed at our founding validation site — each one independently
@@ -182,7 +182,7 @@ export function RunningToday() {
           </div>
           <div className="border-l border-border pl-8">
             <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground">
-              Figures as of August 2026
+              Measured · as of 1 December 2026
             </p>
 
             <a
