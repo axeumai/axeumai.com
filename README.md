@@ -27,6 +27,13 @@ The build **must** target Vercel. `vite.config.ts` pins
 Cloudflare Worker that Vercel cannot run. A correct build leaves
 `.vercel/output/config.json` and no `.output/server/wrangler.json`.
 
+## Brand
+
+The site follows Brand Identity v3.1 (COM-007 v3.1.0): white-led, IBM Plex type,
+Sovereign Copper CTA with Ink text, lockup artwork in `public/branding/`. Design
+tokens are in `src/styles.css`; `.on-slate` and `.on-oxide` scope the dark grounds.
+Oxide is reserved for receipt state and telemetry, never marketing copy.
+
 ## Routes
 
 | Path | Source |

@@ -21,7 +21,28 @@ the changelog is `HISTORY.md`.
 - **Advertising signals stay denied.** Even for visitors who accept analytics.
   Granting them is a privacy-policy change, not a code change.
 
+- **Brand Identity v3.1 is the design standard** (CEO, 2026-12-01; COM-007 v3.1.0).
+  White leads; Oxide is for receipt state and telemetry only; CTA is copper fill
+  with Ink text; wordmark/descriptor are artwork, never live text. Detail in
+  `CLAUDE.md` "BRAND IDENTITY v3.1". The file in `axeum-docs` wins over any chat
+  paste.
+- **"Execution Receipt" is retired wording.** ERI → ARI (Atomic Receipt
+  Infrastructure) per DEF-001 v1.2.0; the object is a *Receipt* / *Receipt of
+  Record*. EXECUTION RECEIPTS survives only as a pending trademark (serial
+  99726125, final refusal 2026-09-28, response due 2026-12-28). The CEO had the
+  verify page changed off it on 2026-12-01.
+- **`axeum-verify` is in scope for brand and correction work from this seat** (CEO,
+  2026-12-01), even though it is Technology's repo. Done directly, no HOP.
+- **The receipt count on the site is the CEO's to set** (1,128,144 as of 2026-12-01).
+  The earlier 1,234,443+ was inflated. Never restore or round it up.
+
 ## Constraints discovered the hard way
+
+- **A CDN switch looks like a half-deploy.** After pushing to verify, a check can hit
+  the old build for a few seconds. Re-fetch with a cache-buster before concluding
+  a change is missing.
+- **A Back button that calls `history.back()` does nothing in a tab opened with
+  `target=_blank`.** Fall back to a URL (seal page does this).
 
 - **`vite.config.ts` nitro preset must stay pinned to `vercel`.** The default is
   `cloudflare-module` and the build *succeeds* while producing something Vercel

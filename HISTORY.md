@@ -1,5 +1,40 @@
 # HISTORY — axeumai.com
 
+## 2026-12-01 → 2026-12-04 — Brand Identity v3.1 applied; verify.axeumai.com brought in line
+
+Actor: marketing-agent (MKT). Directed by the CEO (design-schema update pasted in
+chat, COM-007 v3.1.0).
+
+**axeumai.com — `5d9a0aa`** (pushed to `main`, production serves it):
+`src/styles.css` rebased from the all-dark Oxide site to white-led (Architectural
+White ground, Nocturne Slate footer and two bands, Oxide only for the hero receipt
+card); Plex Sans/Mono + Cormorant 600 replace Inter/JetBrains; `type-h1/h2/h3`
+fluid scale; Sovereign Copper + Ink CTAs; lockup artwork from the v3.1 masters in
+header and footer; new favicon (lettermark tile); static legal pages
+(`acceptable-use.html`, `hipaa-notice.html`) restyled. Receipt state on the hero
+card is now Verification Green with a ✓ glyph and label; the green "Sealed" dot was
+removed. "third-party witness" removed from `HonorSystem.tsx:148`. Verified: `tsc`
+exit 0, build emits `.vercel/output/config.json` and no `wrangler.json`, consent
+default (byte 2765) before the GTM loader (3229), `#sms-opt-in` present, contrast
+ratios match COM-007 (12.81 / 5.49 / 4.54 / 4.81).
+
+The CEO separately edited the receipt count to 1,128,144, "Measured · as of 1
+December 2026" (`f8690fe`) — the previous figure was inflated. Local `main` held a
+duplicate of that commit (`373ab49`, identical tree); realigned to `origin/main`.
+
+**verify.axeumai.com (repo `axeum-verify`, `master`)** — edited from this seat on
+CEO instruction ("make corrections as well as update the design schema"):
+`cbc4fdc` v3.1 redesign (result panel is an Oxide well, glyph + label state, errors
+on light ground in Error Burgundy, seals carry no state colour, lockup artwork);
+`e795025` seal Back button fixed (the seal opens in a new tab, so `history.back()`
+did nothing); `88016a6` seal check count no longer runs off the card;
+`7f7e85f` "Execution Receipts™" → "Receipt of Record™" throughout `index.html` (CEO:
+"change it"; ERI was renamed ARI by DEF-001 v1.2.0). All four verified on
+`origin/master` and live (title, 0 "execution receipt" hits, `goBack` ×2).
+
+Not done: telemetry strip, cube hero; `public/branding/*` and `og-image.jpg` still
+old palette; `terms.tsx:102` "ERI™" left (pending application, legal text).
+
 ## 2026-11-10 — Discoverability: AI-crawler access, sitemap, llms.txt, structured data
 
 Actor: marketing-agent (MKT). Requested by the CEO ("do everything necessary to

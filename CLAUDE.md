@@ -99,6 +99,40 @@ bun install          bunx tsc --noEmit       bun run build       bun run dev
 There is **no database**. There is no Supabase, and there must not be — see
 "Inherited scaffolding" below.
 
+## BRAND IDENTITY v3.1 (COM-007 v3.1.0, applied 2026-12-01, `5d9a0aa`)
+
+Canon: `axeum-docs/commercial/com-007-brand-identity.md` §03–§05. If anything here
+disagrees with that file, the file wins.
+
+- **White leads.** The site ground is Architectural White `#F5F5F7`; the footer and
+  the "Running Today" / "Universes" bands are Nocturne Slate (`.on-slate`). The old
+  all-dark Oxide site is gone.
+- **Tokens live in `src/styles.css`.** Semantic tokens (`--background`, `--primary`,
+  `--copper`, `--cta` …) default to the light ground; `.on-slate` and `.on-oxide`
+  re-scope them. `text-copper` is Copper Ink on white and Satin Sand on dark.
+  `bg-cta text-cta-foreground` is the only CTA: Sovereign Copper fill, **Ink** text
+  (white on copper fails, 3.28:1).
+- **Oxide is for receipt state and telemetry only — never marketing copy.** Today
+  that is the hero receipt card. Receipt-state colours (Verification Green etc.)
+  appear only there, with a glyph and a label. The Green System never encodes
+  receipt state.
+- **The wordmark and descriptor are artwork, never live text.** Header and footer
+  use `public/branding/axeum-lockup-full_on-white_small.svg` and
+  `…_on-nocturne.svg` from `AXEUM_Identity_Assets_v3.1.zip` (OneDrive,
+  `_Axeum_Branding Guide Images`). Do not redraw them.
+- **Type:** IBM Plex Sans (headlines 600, −0.02em, sentence case; use `type-h1` /
+  `type-h2` / `type-h3`), IBM Plex Mono (eyebrows, data), Cormorant Garamond 600
+  only for wordmark, seal monogram and Roman numerals. Inter and JetBrains Mono are
+  retired.
+- **Copy:** never "third-party witness" (removed from `HonorSystem.tsx`). ARI means
+  Atomic Receipt Infrastructure; ERI is retired. `terms.tsx:102` still lists
+  "ERI™" because that application is still pending — a legal-text change, not ours.
+- **Not built:** the telemetry strip, the Atomic Proof Cube and the Sovereign Cube
+  hero from COM-007 §09. `public/branding/*` (Entra/Teams assets) and
+  `og-image.jpg` still carry the old palette.
+- **Sister surface:** `verify.axeumai.com` (repo `C:\Users\spisc\Projects\axeum-verify`,
+  Technology's) was brought to v3.1 from this seat on CEO instruction 2026-12-01.
+
 ## THREE THINGS THAT BREAK SILENTLY
 
 1. **Nitro preset.** `vite.config.ts` pins `nitro: { preset: "vercel" }`. Without it

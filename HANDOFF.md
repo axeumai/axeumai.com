@@ -1,90 +1,66 @@
 # HANDOFF — axeumai.com
 
-**Last session:** 2026-08-22 → 2026-08-25 · marketing-agent (MKT)
-**State:** working tree clean, `main` at the wrap commit, `HEAD == origin/main`,
-production verified live (`200`, consent ordering intact, GA4 tag present).
-
-## There is no work in progress
-
-No application code changed last session. Nothing is half-finished. Start from the
-open items below, or from whatever the CEO asks.
-
-## Read these first
-
-1. `CLAUDE.md` — governance header, then the project section: three things that
-   fail silently, the legal-pages-are-code coupling, and why this repo does not
-   author HOPs.
-2. `MEMORY.md` — settled decisions and dead ends already ruled out. Read the
-   "Decisions that are settled" section before touching anything Lovable-adjacent.
-3. `HISTORY.md` — what changed and why, if you need the narrative.
+**Last session:** 2026-12-01 → 2026-12-04 · marketing-agent (MKT)
+**State:** `main` == `origin/main` at `f8690fe`. Brand Identity v3.1 (`5d9a0aa`) is
+live (verified 200, Plex served, consent default before GTM loader). Only
+`.claude/settings.json` is modified in the working tree — **not mine, not
+committed, leave it.** Sister repo `axeum-verify` is also clean and live.
 
 ## First action for the next session
 
-Ask the CEO what he wants worked on. Do **not** open with an audit. The last two
-sessions both opened by re-deriving the same non-issue and burning his time on it;
-the correct opening move is a live health check (below) and then a question.
-
-Health check, one command, takes two seconds:
+Ask the CEO what he wants worked on. Do **not** open with an audit. Health check:
 
 ```sh
 curl -s https://axeumai.com/ -o /dev/null -w "%{http_code}\n"
+curl -s https://verify.axeumai.com/ -o /dev/null -w "%{http_code}\n"
 ```
+
+## Read first
+
+1. `CLAUDE.md` — especially the new **BRAND IDENTITY v3.1** section.
+2. `MEMORY.md` — "Decisions that are settled" (brand, Execution Receipt retired,
+   receipt count is the CEO's, verify repo in scope).
+3. `axeum-docs/commercial/com-007-brand-identity.md` §03–§05 and §09 — the file wins
+   over any chat paste.
+
+## What this session did
+
+- **axeumai.com → Brand Identity v3.1** (`5d9a0aa`): white-led, Plex type, copper+Ink
+  CTAs, lockup artwork, Oxide only for the hero receipt card, static legal pages
+  restyled, "third-party witness" removed (`HonorSystem.tsx:148`).
+- **verify.axeumai.com** (repo `C:\Users\spisc\Projects\axeum-verify`, `master`):
+  v3.1 redesign `cbc4fdc`; seal Back button `e795025`; seal overflow `88016a6`;
+  "Execution Receipts™" → "Receipt of Record™" `7f7e85f` (CEO: "change it").
+  The CEO told me to be able to correct and redesign there; done directly, no HOP.
+- The CEO fixed the receipt count to 1,128,144 (`f8690fe`); the old figure was
+  inflated.
 
 ## Open items
 
 | # | Item | State |
 | --- | --- | --- |
-| 1 | Confirm GA4 is receiving data | **UNVERIFIABLE from here.** The tag loads and Google recognises the property, but there is no GA connector — the Realtime report has to be checked in the GA UI after accepting the banner. |
-| 2 | Vercel **preview**-scope env vars unset | **BLOCKED.** The CLI requires an interactive branch prompt. Preview deploys render but the contact form will error. Fix in the Vercel dashboard, or accept it. |
-| 3 | Reject/Accept button weighting on the consent banner | **DEFERRED — CEO decision.** Accept is currently the visual primary. EU regulators increasingly expect equal prominence. One-line change if wanted. |
-| 4 | Pre-existing Prettier errors in `src/components/axeum/SiteChrome.tsx` (5) | **DEFERRED.** Inherited from the Lovable export, not introduced by us. `bun run lint` fails because of them. Left alone deliberately to avoid churn; `bunx eslint --fix` clears them. |
-| 5 | `marketing-agent` / actor_id `MKT` is absent from `actor.csv` | **OPEN — CEO or Operations.** Verified: `grep -c ",MKT," actor.csv` → 0, `marketing-agent` → 0, `axeumai.com` as an Application URL → 0. `CLAUDE.md` startup step 5 has never been satisfiable. **Do not fix it yourself** — it is a ~3,300-row shared CSV with quoted multi-line fields that the whole fleet parses. **Do not HOP it** either; see below. |
+| 1 | `bun run lint` after the SiteChrome rewrite | **UNVERIFIABLE.** Started during wrap, did not finish in 120 s. Run `bun run lint`; the 5 inherited Prettier errors in `SiteChrome.tsx` may be gone (file was largely rewritten) or replaced. `bunx eslint --fix` clears Prettier ones. |
+| 2 | Startup step 5 (verify persona in Registry Console) | **FAILED.** `operations.axeumai.com/dashboard/directory` returns 307 to login. `actor.csv` was retired 2026-09-24 — the old "MKT not in actor.csv" item is overtaken, do not chase it. Needs a logged-in look. |
+| 3 | Confirm "we stand as the witness their buyer can rely on" (`HonorSystem.tsx:148`) against COM-011 | **OPEN — CEO/positioning.** I removed only "third-party"; the sentence is positioning copy. |
+| 4 | `terms.tsx:102` lists "ERI™" | **DEFERRED — CEO / Law.** The ERI application is pending (response due 2026-12-26). Legal text, not an engineering edit. |
+| 5 | Failed verification uses Gap Red on verify | **OPEN — CEO/canon ruling.** RAT-038 has no "verification failed" state; Gap Red is the closest Oxide-safe colour, used provisionally. |
+| 6 | Cover-seal previews sit inside the Oxide well on verify | **OPEN — design call.** Seals carry their own slate/white grounds; schema says no copper/marketing inside a well. |
+| 7 | Not built from COM-007 §09 | **DEFERRED.** Telemetry strip, Atomic Proof Cube, Sovereign Cube hero. |
+| 8 | `public/branding/*` (Entra/Teams assets) and `og-image.jpg` still old palette | **DEFERRED.** Entra consumes the first set externally; og-image cannot be regenerated from artwork here. |
+| 9 | Consent banner Reject/Accept weighting | **DEFERRED — CEO.** Accept is now the copper CTA; Decline is an outlined button. Unchanged decision. |
+| 10 | GA4 receiving data | **UNVERIFIABLE** from here (GA UI only). |
+| 11 | Vercel preview-scope env vars | **BLOCKED** (CLI needs interactive branch prompt). |
+| 12 | Draft PR #1 "Install Vercel Web Analytics" (opened 2026-03-31) | Not mine. Open draft, untouched. |
+| 13 | UNCOMMITTED WORK | `.claude/settings.json` modified — not mine; do not commit or widen it. |
 
-## Closed, do not reopen
+## Do not
 
-**The Lovable workspace is not Axeum infrastructure.** The board previously carried
-"delete the Lovable project and the Supabase database it provisioned" as open CEO
-action. The CEO closed it on 2026-08-25: the ~28 projects still sitting in that
-workspace — including `axeum-witness-ledger` (display name "Axeum Registry") and
-`axeum-care-edge` — are bootstrap residue from how work was first started, before
-it was transferred here. Their auto-provisioned databases are live but hold nothing
-Axeum depends on.
-
-Do not probe them. Do not report their databases as exposure. Do not put them back
-on this board. Two consecutive sessions did, and the second one was told to stop.
-
-## This repo does not author HOPs
-
-axeumai.com is inner to Pillar 4 — Operations, whose public address is axeum-docs.
-Inner repos do not author outbound handoffs. Work involving Operations-owned assets
-(`actor.csv`, canon, the handoffs directory) is *inside* this pillar, so it is not
-cross-pillar and needs no HOP; LOS-001 rule 3 makes lane ceremony opt-in for
-internal, reversible work anyway. Raise it to the CEO directly.
-
-Startup step 4 (`hop-inbox.js --lane=ops`) returns axeum-docs' inbox — 76 open
-items belonging to Brad (COOoc), not to this repo. Reading it is fine. Reporting
-its contents to the CEO is the exact failure lane discipline exists to prevent.
-
-## Things that will bite you
-
-- Push to `main` **is** a production deploy. There is no staging.
-- Run `bunx tsc --noEmit` before committing. `bun run lint` currently fails on
-  item 4 above — check that any new failures are yours before fixing.
-- Do not rename the `sms-opt-in` element id or reword its consent copy. It is a
-  carrier-registration artifact.
+- Do not rename `#sms-opt-in`, pre-check consent, or reword its disclosures.
 - Do not split the GA4 head script back into two entries.
-- If you change what the site collects, edit `src/routes/privacy.tsx` and bump
-  its `effective` date in the same commit.
-- `CLAUDE.md` has ~18 pre-existing markdownlint warnings, all in the governance
-  header (lines 7–61). They are inherited. Do not "fix" them — the header is
-  shared boilerplate and reformatting it creates diff noise across the fleet.
-
-## Verifying the contact form end to end
-
-The form posts to a TanStack server function. To exercise it without a browser:
-POST to `https://axeumai.com/_serverFn/<id>` where `<id>` is the 64-char hash in
-`.vercel/output/functions/__server.func/**/*server-fn-resolver*.mjs`, with body
-`JSON.stringify(await toJSONAsync({ data }))` (seroval), header
-`x-tsr-serverFn: true`, and an `Origin: https://axeumai.com` header for CSRF. A
-success returns `200` with `{ result: { ok: true } }`. **It sends a real email** —
-use it sparingly.
+- Do not put marketing copy or copper inside an Oxide well; do not put a
+  receipt-state colour anywhere but Oxide, and never without a glyph and a label.
+- Do not restore "Execution Receipt" wording, or the 1,234,443 count.
+- Do not redraw the lockup; use the masters.
+- Do not report other lanes' HOPs to the CEO (HOP-ORC-105/106/107 are Brad's).
+- Push to `main` **is** a production deploy.
+- `CLAUDE.md` has inherited markdownlint warnings in the governance header; leave them.
