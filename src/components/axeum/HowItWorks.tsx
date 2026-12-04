@@ -98,9 +98,7 @@ export function Engage() {
     <section id="engage" className="rule-top py-24">
       <div className="shell">
         <p className="eyebrow">Ways to Engage</p>
-        <h2 className="mt-6 max-w-3xl type-h2">
-          Three motions. One record.
-        </h2>
+        <h2 className="mt-6 max-w-3xl type-h2">Three motions. One record.</h2>
 
         <div className="mt-14 space-y-px bg-border">
           {MOTIONS.map((m) => (
@@ -108,9 +106,7 @@ export function Engage() {
               <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
                 <div>
                   <p className="eyebrow text-copper">{m.kicker}</p>
-                  <h3 className="mt-4 type-h3 text-foreground">
-                    {m.title}
-                  </h3>
+                  <h3 className="mt-4 type-h3 text-foreground">{m.title}</h3>
                   <p className="mt-4 text-base leading-relaxed text-muted-foreground">{m.body}</p>
                 </div>
                 <dl className="divide-y divide-border border-y border-border">
@@ -137,9 +133,9 @@ export function Engage() {
           <p className="eyebrow lg:w-56">The compound effect</p>
           <p className="max-w-3xl text-base leading-relaxed text-muted-foreground">
             Every platform that embeds the Registry makes the record more authoritative for the
-            enterprises that resolve against it. Every operated engagement produces workflow patterns
-            that make the next platform integration cheaper. Each motion compounds the other — and
-            every registered action makes the Registry more worth relying on.{" "}
+            enterprises that resolve against it. Every operated engagement produces workflow
+            patterns that make the next platform integration cheaper. Each motion compounds the
+            other — and every registered action makes the Registry more worth relying on.{" "}
             <span className="text-foreground">
               The Nth receipt is worth more inside the registry than outside it.
             </span>
@@ -164,8 +160,7 @@ export function RunningToday() {
       <div
         className="absolute inset-0"
         style={{
-          background:
-            "linear-gradient(90deg, rgb(38 45 51 / 95%) 0%, rgb(38 45 51 / 72%) 100%)",
+          background: "linear-gradient(90deg, rgb(38 45 51 / 95%) 0%, rgb(38 45 51 / 72%) 100%)",
         }}
       />
       <div className="shell relative py-24">

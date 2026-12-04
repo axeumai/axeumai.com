@@ -39,7 +39,7 @@ curl -s https://verify.axeumai.com/ -o /dev/null -w "%{http_code}\n"
 
 | # | Item | State |
 | --- | --- | --- |
-| 1 | `bun run lint` after the SiteChrome rewrite | **UNVERIFIABLE.** Started during wrap, did not finish in 120 s. Run `bun run lint`; the 5 inherited Prettier errors in `SiteChrome.tsx` may be gone (file was largely rewritten) or replaced. `bunx eslint --fix` clears Prettier ones. |
+| 1 | `bun run lint` | **Checked.** `eslint src`: 1,899 problems, 1,887 are CRLF-vs-LF (`core.autocrlf=true` checkout; committed blobs are LF, so CI is unaffected). The 5 real Prettier errors, all in `HowItWorks.tsx`, were fixed in this wrap. The 7 left are `react-refresh/only-export-components` warnings in `ui/*` and `LegalPage.tsx`, inherited, not mine. `eslint .` crashes if a `.remember/tmp` lock file vanishes mid-scan: run `eslint src`. |
 | 2 | Startup step 5 (verify persona in Registry Console) | **FAILED.** `operations.axeumai.com/dashboard/directory` returns 307 to login. `actor.csv` was retired 2026-09-24 — the old "MKT not in actor.csv" item is overtaken, do not chase it. Needs a logged-in look. |
 | 3 | Confirm "we stand as the witness their buyer can rely on" (`HonorSystem.tsx:148`) against COM-011 | **OPEN — CEO/positioning.** I removed only "third-party"; the sentence is positioning copy. |
 | 4 | `terms.tsx:102` lists "ERI™" | **DEFERRED — CEO / Law.** The ERI application is pending (response due 2026-12-26). Legal text, not an engineering edit. |
