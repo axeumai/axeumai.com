@@ -57,6 +57,12 @@ the changelog is `HISTORY.md`.
   describes the consent gate. Changing data handling without editing
   `privacy.tsx` and bumping its effective date publishes a false legal statement.
 
+- **Lint here is noisy for a harmless reason.** `core.autocrlf=true` makes the
+  Windows working copy CRLF while Prettier wants LF, so `eslint src` reports ~1,900
+  problems of which ~1,887 are `Delete ␍`. Judge lint by filtering out `␍` lines.
+  Use `bunx eslint src`, not `eslint .` (a vanishing `.remember/tmp` lock file can
+  crash the scan). Do not run `--fix` repo-wide to chase CRs.
+
 ## Dead ends ruled out
 
 - **Vercel CLI cannot set preview-scope env vars non-interactively.** Both

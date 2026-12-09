@@ -1,7 +1,7 @@
 # HANDOFF — axeumai.com
 
-**Last session:** 2026-12-01 → 2026-12-04 · marketing-agent (MKT)
-**State:** `main` == `origin/main` at `f8690fe`. Brand Identity v3.1 (`5d9a0aa`) is
+**Last session:** 2026-12-01 → 2026-12-09 · marketing-agent (MKT)
+**State:** `main` == `origin/main` at `49c968f` (wrap `867169c` + lint fix). Brand Identity v3.1 (`5d9a0aa`) is
 live (verified 200, Plex served, consent default before GTM loader). Only
 `.claude/settings.json` is modified in the working tree — **not mine, not
 committed, leave it.** Sister repo `axeum-verify` is also clean and live.
@@ -22,6 +22,12 @@ curl -s https://verify.axeumai.com/ -o /dev/null -w "%{http_code}\n"
    receipt count is the CEO's, verify repo in scope).
 3. `axeum-docs/commercial/com-007-brand-identity.md` §03–§05 and §09 — the file wins
    over any chat paste.
+
+## HOP inbox (ops lane), as of 2026-12-09
+
+Empty — nothing open addressed to this lane. (2026-12-06 it held HOP-OPS-421, a CEO
+request for GoDaddy DKIM records and AWS SES production access, and HOP-TECH-492,
+Technology to Operations; both are the axeum-docs seat's / CEO's, not this repo's.)
 
 ## What this session did
 

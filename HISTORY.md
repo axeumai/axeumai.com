@@ -1,5 +1,20 @@
 # HISTORY — axeumai.com
 
+## 2026-12-04 → 2026-12-09 — Lint triage and HOP checks
+
+Actor: marketing-agent (MKT).
+
+- `49c968f` `HowItWorks.tsx` Prettier reflow (5 lint errors from my earlier line
+  shortening; `tsc` exit 0, pure formatting, 17 lines). `eslint src`: 1,899 problems,
+  1,887 are CRLF-vs-LF noise from `core.autocrlf=true` (committed blobs are LF, so
+  CI is unaffected); 7 inherited `react-refresh` warnings remain in `ui/*` and
+  `LegalPage.tsx`. `eslint .` can crash if a `.remember/tmp` lock file vanishes
+  mid-scan; use `eslint src`.
+- HOP inbox checked twice (read-only, nothing for this repo): 2026-12-06 it held
+  HOP-OPS-421 (CEO, GoDaddy DKIM records + AWS SES production access) and
+  HOP-TECH-492 (Technology to Operations); 2026-12-09 it was empty.
+- No application code changed. Both sites returned 200 on 2026-12-09.
+
 ## 2026-12-01 → 2026-12-04 — Brand Identity v3.1 applied; verify.axeumai.com brought in line
 
 Actor: marketing-agent (MKT). Directed by the CEO (design-schema update pasted in
