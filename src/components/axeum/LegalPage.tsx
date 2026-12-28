@@ -30,7 +30,7 @@ export function LegalPage({
       <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
         Effective: {effective}
       </p>
-      <span className="mt-6 block h-[2px] w-40 bg-copper-line" aria-hidden />
+      <span className="mt-6 block conductor-bar h-[2px] w-40" aria-hidden />
 
       <div className="legal-body mt-10 max-w-3xl space-y-6 font-sans text-[0.95rem] leading-relaxed text-muted-foreground">
         {children}

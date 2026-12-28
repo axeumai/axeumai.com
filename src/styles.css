@@ -5,12 +5,14 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * AXEUM design system — Brand Identity v3.1 (COM-007 v3.1.0, §03–§05).
- * White leads. The Outer Canvas is Architectural White or Nocturne Slate; copper is
- * the brand and green is the system, and the two are never swapped. The Green System
- * and the receipt-state palette (RAT-038) exist only inside an Evidentiary Well —
- * scope an element with `.on-oxide` to get Oxide tokens, `.on-slate` for the dark
- * Outer Canvas. Never put a receipt-state colour on white, slate or glass.
+ * AXEUM design system — Brand Identity v4.0 (COM-007 v4.0.0, §03–§06).
+ * One design, two fields: Porcelain leads, Obsidian is the dark field. Copper is the
+ * brand and green is the system, and the two are never swapped. The Green System and
+ * the receipt-state palette (RAT-038) exist only inside an Evidentiary Well — scope an
+ * element with `.on-oxide` to get Oxide tokens, `.on-obsidian` for the dark field.
+ * Never put a receipt-state colour on porcelain, obsidian or a plate. Gradients are
+ * defined materials (platinum, aluminium, specular copper), never decoration, and
+ * text is never set in one. Cyan is not a UI colour.
  */
 
 @theme inline {
@@ -22,9 +24,9 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --font-sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-serif: "Cormorant Garamond", Garamond, Georgia, serif;
-  --font-mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -81,21 +83,49 @@
 }
 
 :root {
-  --radius: 0.25rem;
+  --radius: 0.625rem; /* 10px: plates and buttons */
 
-  /* Brand voice — white, slate, steel, copper (COM-007 §03) */
-  --architectural-white: #f5f5f7;
-  --nocturne-slate: #262d33;
+  /* Fields and plates */
+  --porcelain: #f4f6f9;
+  --obsidian: #0b101d;
+  --obsidian-lift: #16203a;
+  --plate-white: #ffffff;
+  --aluminium: linear-gradient(180deg, #ffffff, #e2e8f0 50%, #cbd5e1);
+  --platinum: linear-gradient(180deg, #ffffff 0%, #e2e8f0 49%, #cbd5e1 51%, #f1f5f9 100%);
+  --plate-edge: #94a3b8;
+
+  /* Ink and steel */
+  --ink: #111318;
   --aethel-slate: #404c56;
   --ironclad-grey: #8e9398;
   --steel-light: #e4e8ec;
   --steel-mid: #b8c1ca;
+  --steel-line: #d5dbe2; /* intermediate tint: hairlines on Porcelain */
   --steel-dark: #586570;
-  --hairline: #d9dee3;
-  --sovereign-copper: #b27b5c;
+
+  /* Copper: the flat master, then the specular parts */
+  --sovereign-copper: #b87333;
+  --copper-highlight: #e2a16f;
   --satin-sand: #e2ba9e;
-  --ink: #161c22;
-  --copper-ink: #986447;
+  --copper-ink: #9a5a20;
+  --copper-metal: linear-gradient(
+    135deg,
+    #7c471e 0%,
+    #b87333 24%,
+    #e2a16f 46%,
+    #fff3e6 50%,
+    #b87333 56%,
+    #6b3a14 84%,
+    #d6945e 100%
+  );
+  --conductor: linear-gradient(
+    90deg,
+    #4a280f 0%,
+    #b87333 22%,
+    #ffe6c8 50%,
+    #b87333 78%,
+    #4a280f 100%
+  );
 
   /* System voice — Oxide only */
   --oxide: #04100d;
@@ -114,21 +144,21 @@
   --gap-red: #c0392b;
   --inapplicable-grey: #8a847c;
 
-  /* Interface status (STAGED 2026-12-01) and error voice — light grounds only */
+  /* Interface status and error voice — light grounds only */
   --success: #417151;
   --warning: #bc8629; /* fill, border or icon only */
   --warning-text: #7a5410;
   --error-burgundy: #8b3a3a;
 
-  /* Semantic tokens — default ground is Architectural White */
-  --background: var(--architectural-white);
-  --foreground: var(--nocturne-slate);
-  --surface: var(--architectural-white);
-  --surface-foreground: var(--nocturne-slate);
-  --card: var(--architectural-white);
-  --card-foreground: var(--nocturne-slate);
-  --popover: var(--architectural-white);
-  --popover-foreground: var(--nocturne-slate);
+  /* Semantic tokens — default ground is Porcelain */
+  --background: var(--porcelain);
+  --foreground: var(--ink);
+  --surface: var(--porcelain);
+  --surface-foreground: var(--ink);
+  --card: var(--plate-white);
+  --card-foreground: var(--ink);
+  --popover: var(--plate-white);
+  --popover-foreground: var(--ink);
 
   --primary: var(--copper-ink);
   --primary-foreground: var(--ink);
@@ -138,18 +168,18 @@
   --copper: var(--copper-ink); /* copper-coloured text */
   --copper-line: var(--sovereign-copper); /* lines, brackets, the Conductor's Line */
   --cta: var(--sovereign-copper);
-  --cta-foreground: var(--ink); /* white on copper fails (3.28:1) and is not used */
+  --cta-foreground: var(--ink); /* white on copper fails and is not used */
 
   --secondary: var(--steel-light);
-  --secondary-foreground: var(--nocturne-slate);
+  --secondary-foreground: var(--ink);
   --muted: var(--steel-light);
-  --muted-foreground: var(--steel-dark);
+  --muted-foreground: var(--aethel-slate);
   --accent: var(--steel-light);
   --accent-foreground: var(--ink);
   --destructive: var(--error-burgundy);
-  --destructive-foreground: var(--architectural-white);
+  --destructive-foreground: var(--plate-white);
 
-  --border: var(--hairline);
+  --border: var(--steel-line);
   --input: var(--ironclad-grey);
   --ring: var(--copper-ink);
 
@@ -159,50 +189,50 @@
   --chart-4: var(--steel-mid);
   --chart-5: var(--satin-sand);
 
-  --sidebar: var(--architectural-white);
-  --sidebar-foreground: var(--nocturne-slate);
+  --sidebar: var(--porcelain);
+  --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--copper-ink);
   --sidebar-primary-foreground: var(--ink);
   --sidebar-accent: var(--steel-light);
   --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--hairline);
+  --sidebar-border: var(--steel-line);
   --sidebar-ring: var(--copper-ink);
 
-  --shadow-plate: 0 1px 0 0 #ffffff0f inset, 0 30px 70px -40px #04100dcc;
-  --rule: var(--hairline);
+  --shadow-plate: inset 0 1px 0 #ffffff, 0 6px 16px rgb(15 23 42 / 8%);
+  --rule: var(--steel-line);
 }
 
-/* Outer Canvas, dark ground — Nocturne Slate */
-.on-slate {
-  --background: var(--nocturne-slate);
-  --foreground: var(--architectural-white);
-  --surface: var(--aethel-slate);
-  --surface-foreground: var(--architectural-white);
-  --card: var(--aethel-slate);
-  --card-foreground: var(--architectural-white);
+/* The dark field — Obsidian */
+.on-obsidian {
+  --background: var(--obsidian);
+  --foreground: var(--porcelain);
+  --surface: var(--obsidian-lift);
+  --surface-foreground: var(--porcelain);
+  --card: var(--obsidian-lift);
+  --card-foreground: var(--porcelain);
   --primary: var(--satin-sand);
   --primary-foreground: var(--ink);
   --copper: var(--satin-sand);
-  --muted: var(--aethel-slate);
+  --muted: var(--obsidian-lift);
   --muted-foreground: var(--steel-mid);
-  --accent: var(--aethel-slate);
-  --accent-foreground: var(--architectural-white);
-  --border: var(--aethel-slate);
+  --accent: var(--obsidian-lift);
+  --accent-foreground: var(--porcelain);
+  --border: rgb(148 163 184 / 28%);
   --input: var(--ironclad-grey);
   --ring: var(--satin-sand);
-  --rule: var(--aethel-slate);
-  background-color: var(--nocturne-slate);
-  color: var(--architectural-white);
+  --rule: rgb(148 163 184 / 28%);
+  background-color: var(--obsidian);
+  color: var(--porcelain);
 }
 
 /* Plane 3 — the Evidentiary Well. Receipt state, live telemetry. No marketing copy. */
 .on-oxide {
   --background: var(--oxide);
-  --foreground: var(--architectural-white);
+  --foreground: var(--porcelain);
   --surface: var(--oxide-raised);
-  --surface-foreground: var(--architectural-white);
+  --surface-foreground: var(--porcelain);
   --card: var(--oxide-raised);
-  --card-foreground: var(--architectural-white);
+  --card-foreground: var(--porcelain);
   --primary: var(--witness-green);
   --primary-foreground: var(--oxide);
   --seal: var(--witness-green);
@@ -211,13 +241,13 @@
   --muted: var(--oxide-raised);
   --muted-foreground: var(--steel-mid);
   --accent: var(--oxide-raised);
-  --accent-foreground: var(--architectural-white);
+  --accent-foreground: var(--porcelain);
   --border: var(--oxide-edge);
   --input: var(--oxide-edge);
   --ring: var(--witness-green);
   --rule: var(--oxide-line);
   background-color: var(--oxide);
-  color: var(--architectural-white);
+  color: var(--porcelain);
 }
 
 @layer base {
@@ -243,7 +273,7 @@
   h2,
   h3 {
     font-family: var(--font-sans);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
@@ -256,28 +286,32 @@
 
 /* ---------- Type scale (COM-007 §04, web) ---------- */
 
+/* Display and H1 are uppercase Inter Bold. H2 and below stay in sentence case. */
 @utility type-h1 {
-  font-size: clamp(1.9375rem, 1.35rem + 2.4vw, 3.0625rem); /* 31–49px */
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.125rem, 1.5rem + 2.1vw, 3.5rem); /* 34–56px */
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 @utility type-h2 {
-  font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.125rem); /* 26–34px */
-  line-height: 1.18;
+  font-size: clamp(1.625rem, 1.25rem + 1.25vw, 2.25rem); /* 26–36px */
+  line-height: 1.15;
   letter-spacing: -0.02em;
+  font-weight: 700;
 }
 
 @utility type-h3 {
-  font-size: 1.1875rem; /* 19px */
+  font-size: 1.25rem; /* 20px */
   line-height: 1.25;
-  letter-spacing: -0.005em;
-  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-weight: 700;
 }
 
 @utility type-lede {
   font-size: 1.15625rem; /* 18.5px */
-  line-height: 1.62;
+  line-height: 1.6;
 }
 
 /* ---------- Utilities ---------- */
@@ -285,30 +319,182 @@
 @utility shell {
   width: 100%;
   margin-inline: auto;
-  max-width: 78rem;
-  padding-inline: 1.5rem;
+  max-width: 86rem; /* 1376px */
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 4rem;
+  }
 }
 
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-muted-foreground);
+  color: var(--muted-foreground);
 }
 
 @utility rule-top {
   border-top: 1px solid var(--rule);
 }
 
+/* The Evidentiary Well: a recessed Oxide chamber. Pair with `.on-oxide`. */
+@utility well {
+  border: 1px solid var(--oxide-edge);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 4px var(--oxide-deep),
+    inset 0 12px 28px rgb(0 0 0 / 65%);
+}
+
+/* A card on Porcelain. */
 @utility plate {
-  background: var(--oxide-raised);
-  border: 1px solid var(--color-border);
+  background: var(--plate-white);
+  border: 1px solid var(--steel-line);
+  border-radius: 12px;
   box-shadow: var(--shadow-plate);
 }
 
+/* Machined aluminium, for the one statement a section turns on. */
+@utility plate-aluminium {
+  background: var(--aluminium);
+  border: 1px solid var(--plate-edge);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 6px 16px rgb(15 23 42 / 12%);
+}
+
+/* A plate on Obsidian: steel edge, copper edge-light along the top. */
+/* The bezel around the hero's Receipt of Record: aluminium, with a copper edge-light. */
+@utility plaque {
+  position: relative;
+  padding: 0.75rem;
+  background: var(--aluminium);
+  border: 1px solid var(--plate-edge);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 24px 48px -20px rgb(15 23 42 / 35%);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px 11px auto;
+    height: 3px;
+    background: var(--conductor);
+  }
+}
+
+@utility plate-dark {
+  position: relative;
+  background: linear-gradient(160deg, var(--obsidian-lift), var(--obsidian));
+  border: 1px solid rgb(148 163 184 / 40%);
+  border-radius: 12px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px 11px auto;
+    height: 1px;
+    background: var(--conductor);
+    box-shadow: 0 0 10px rgb(226 161 111 / 45%);
+  }
+}
+
+/* The Conductor's Line under a word or beside a block. On screen it is specular. */
+@utility conductor-under {
+  background: var(--conductor) no-repeat 0 100% / 100% 0.075em;
+  padding-bottom: 0.03em;
+}
+
+@utility conductor-bar {
+  background: var(--conductor);
+}
+
+@utility copper-bar {
+  background: var(--copper-metal);
+}
+
+/* Primary button: Liquid Platinum with Ink text, on either field. */
+@utility btn-platinum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background: var(--platinum);
+  color: var(--ink);
+  border: 1px solid var(--plate-edge);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 6px rgb(15 23 42 / 14%);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    box-shadow 0.15s,
+    filter 0.15s;
+
+  &:hover {
+    filter: brightness(1.03);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 6px 16px rgb(15 23 42 / 22%);
+  }
+
+  &:active {
+    filter: brightness(0.96);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+/* Secondary button: a steel edge and no fill. */
+@utility btn-steel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--foreground);
+  border: 1px solid var(--input);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--copper-line);
+  }
+}
+
+/* Form control on a plate. */
+@utility field {
+  border: 1px solid var(--input);
+  border-radius: 10px;
+  background: var(--plate-white);
+
+  &:focus {
+    border-color: var(--copper-ink);
+  }
+}
+
 @utility copper-text {
-  color: var(--color-copper);
+  color: var(--copper);
 }
 
 @utility redact {
