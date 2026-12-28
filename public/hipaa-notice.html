@@ -7,24 +7,27 @@
   <meta name="description" content="How Axeum Technologies handles Protected Health Information as a HIPAA Business Associate across the axeumCARE product family.">
   <link rel="canonical" href="https://axeumai.com/hipaa-notice.html">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --architectural-white: #F5F5F7;
-      --nocturne-slate: #262D33;
+      --porcelain: #F4F6F9;
+      --obsidian: #0B101D;
       --aethel-slate: #404C56;
       --steel-light: #E4E8EC;
       --steel-mid: #B8C1CA;
       --steel-dark: #586570;
-      --hairline: #D9DEE3;
-      --sovereign-copper: #B27B5C;
+      --hairline: #D5DBE2;
+      --sovereign-copper: #B87333;
       --satin-sand: #E2BA9E;
-      --ink: #161C22;
-      --copper-ink: #986447;
-      --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, Consolas, monospace;
+      --ink: #111318;
+      --copper-ink: #9A5A20;
+      --aluminium: linear-gradient(180deg, #FFFFFF, #E2E8F0 50%, #CBD5E1);
+      --conductor: linear-gradient(90deg, #4A280F 0%, #B87333 22%, #FFE6C8 50%, #B87333 78%, #4A280F 100%);
+      --font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -32,14 +35,14 @@
     html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
     body {
-      background: var(--architectural-white);
-      color: var(--nocturne-slate);
+      background: var(--porcelain);
+      color: var(--aethel-slate);
       font-family: var(--font-sans);
       font-weight: 400;
       line-height: 1.7;
     }
 
-    ::selection { background: var(--sovereign-copper); color: var(--ink); }
+    ::selection { background: var(--satin-sand); color: var(--ink); }
 
     .page-header {
       padding: 32px 32px 24px;
@@ -57,10 +60,11 @@
 
     h1 {
       font-family: var(--font-sans);
-      font-weight: 600;
-      font-size: clamp(1.9375rem, 1.35rem + 2.4vw, 3.0625rem);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
       color: var(--ink);
       margin-bottom: 8px;
     }
@@ -70,8 +74,17 @@
       font-size: 12px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--steel-dark);
+      color: var(--aethel-slate);
       margin-bottom: 48px;
+    }
+
+    .effective-date::after {
+      content: "";
+      display: block;
+      width: 160px;
+      height: 2px;
+      margin-top: 24px;
+      background: var(--conductor);
     }
 
     .callout {
@@ -81,30 +94,40 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--ink);
-      border: 1px solid var(--hairline);
-      border-left: 3px solid var(--sovereign-copper);
-      background: var(--steel-light);
-      padding: 16px 20px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #94A3B8;
+      border-radius: 10px;
+      background: var(--aluminium);
+      padding: 18px 20px 18px 28px;
+    }
+
+    .callout::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: linear-gradient(180deg, #7C471E, #B87333 30%, #FFF3E6 50%, #B87333 60%, #6B3A14);
     }
 
     h2 {
       font-family: var(--font-sans);
-      font-weight: 600;
-      font-size: 1.1875rem;
+      font-weight: 700;
+      font-size: 1.25rem;
       line-height: 1.25;
-      letter-spacing: -0.005em;
+      letter-spacing: -0.01em;
       color: var(--ink);
       margin-top: 48px;
       margin-bottom: 16px;
     }
 
-    p { margin-bottom: 16px; font-size: 0.95rem; color: var(--nocturne-slate); }
+    p { margin-bottom: 16px; font-size: 0.95rem; color: var(--aethel-slate); }
 
     ul {
       margin-bottom: 16px;
       padding-left: 24px;
       font-size: 0.95rem;
-      color: var(--nocturne-slate);
+      color: var(--aethel-slate);
     }
 
     ul li { margin-bottom: 8px; }
@@ -115,7 +138,7 @@
     .footer {
       text-align: center;
       padding: 48px 32px;
-      background: var(--nocturne-slate);
+      background: var(--obsidian);
     }
 
     .footer-links { margin-bottom: 24px; }
@@ -150,7 +173,7 @@
 <body>
 
   <header class="page-header">
-    <a href="/"><img src="/branding/axeum-lockup-full_on-white_small.svg" alt="AXEUM Registry of Record" width="147" height="44"></a>
+    <a href="/"><img src="/branding/axeum-lockup-full_on-white_small_screen.svg" alt="AXEUM Registry of Record" width="147" height="44"></a>
   </header>
 
   <main class="content">
