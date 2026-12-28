@@ -67,7 +67,7 @@ export function Contact() {
       <div className="shell grid gap-16 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <p className="eyebrow">Engage the Registry</p>
-          <h2 className="mt-6 text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+          <h2 className="type-h2 mt-6">
             Two fields of intent, one artifact at the end.
           </h2>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
@@ -86,7 +86,7 @@ export function Contact() {
           </p>
         </div>
 
-        <form className="border border-border bg-card p-8 sm:p-10" onSubmit={handleSubmit} noValidate>
+        <form className="plate p-8 sm:p-10" onSubmit={handleSubmit} noValidate>
           <div className="grid gap-6 sm:grid-cols-2">
             <Field label="Name" name="name" required />
             <Field label="Organization" name="organization" required />
@@ -104,7 +104,7 @@ export function Contact() {
                 id="intent"
                 name="intent"
                 defaultValue={INTENTS[0]}
-                className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-copper-line"
+                className="mt-2 w-full field px-4 py-3 text-sm text-foreground outline-none transition-colors"
               >
                 {INTENTS.map((i) => (
                   <option key={i} value={i}>
@@ -126,7 +126,7 @@ export function Contact() {
                 rows={4}
                 maxLength={4000}
                 placeholder="Where consequential action executes today, and who has to rely on the record."
-                className="mt-2 w-full resize-none border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-copper-line"
+                className="mt-2 w-full resize-none field px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/80"
               />
             </div>
           </div>
@@ -160,7 +160,7 @@ export function Contact() {
                 autoComplete="tel"
                 maxLength={32}
                 placeholder="(555) 123-4567"
-                className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-copper-line"
+                className="mt-2 w-full field px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/80"
               />
             </div>
 
@@ -224,7 +224,7 @@ export function Contact() {
           <button
             type="submit"
             disabled={pending || submitted || !terms}
-            className="group mt-8 inline-flex items-center gap-3 bg-cta px-6 py-4 font-sans text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-cta-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
+            className="btn-platinum group mt-8 px-6 py-4"
           >
             {submitted ? "Request registered" : pending ? "Registering…" : "Request access"}
             <span aria-hidden className="transition-transform group-hover:translate-x-1">
@@ -268,7 +268,7 @@ function Field({
         type={type}
         required={required}
         maxLength={255}
-        className="mt-2 w-full border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-copper-line"
+        className="mt-2 w-full field px-4 py-3 text-sm text-foreground outline-none transition-colors"
       />
     </div>
   );

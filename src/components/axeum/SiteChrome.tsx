@@ -5,10 +5,16 @@ import { Menu, X } from "lucide-react";
 import { AXEUM_ADDRESS } from "@/components/axeum/LegalPage";
 import { openConsentSettings } from "@/lib/consent";
 
-
 const NAV = [
   { label: "The Honor System", hash: "honor-system" },
-  { label: <span>What <span className="text-copper">AXEUM</span> Is</span>, hash: "what-axeum-is" },
+  {
+    label: (
+      <span>
+        What <span className="text-copper">AXEUM</span> Is
+      </span>
+    ),
+    hash: "what-axeum-is",
+  },
   { label: "The Market", hash: "market" },
   { label: "How It Works", hash: "how-it-works" },
   { label: "Running Today", hash: "running-today" },
@@ -16,17 +22,22 @@ const NAV = [
 ];
 
 const navLinkClass =
-  "font-sans text-[0.78rem] font-medium uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-foreground";
+  "font-sans text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-foreground";
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur-xl">
-      <div className="shell flex h-16 items-center justify-between gap-6">
-        <Link to="/" hash="top" className="flex items-center" aria-label="AXEUM — Registry of Record">
+      <div className="shell flex h-20 items-center justify-between gap-6">
+        <Link
+          to="/"
+          hash="top"
+          className="flex items-center"
+          aria-label="AXEUM — Registry of Record"
+        >
           <img
-            src="/branding/axeum-lockup-full_on-white_small.svg"
+            src="/branding/axeum-lockup-full_on-white_small_screen.svg"
             alt="AXEUM Registry of Record"
             width={147}
             height={44}
@@ -47,10 +58,13 @@ export function SiteNav() {
             href="https://verify.axeumai.com/RCP-mt05uoxo-6340c2af44b9f5ed"
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center gap-2 bg-cta px-4 py-2.5 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-cta-foreground transition-opacity hover:opacity-90"
+            className="btn-platinum group whitespace-nowrap px-3 py-2.5 text-[0.6875rem] tracking-[0.04em] sm:px-4 sm:text-[0.8125rem] sm:tracking-[0.08em]"
           >
             Verify a receipt
-            <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+            <span
+              aria-hidden
+              className="hidden sm:inline transition-transform group-hover:translate-x-0.5"
+            >
               →
             </span>
           </a>
@@ -60,7 +74,7 @@ export function SiteNav() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border text-muted-foreground transition-colors hover:text-foreground lg:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] border border-input text-muted-foreground transition-colors hover:text-foreground lg:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -93,15 +107,14 @@ export function SiteNav() {
   );
 }
 
-
 export function SiteFooter() {
   return (
-    <footer className="on-slate mt-8 py-16">
+    <footer className="on-obsidian py-16">
       <div className="shell">
         <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div>
             <img
-              src="/branding/axeum-lockup-full_on-nocturne.svg"
+              src="/branding/axeum-lockup-full_on-nocturne_screen.svg"
               alt="AXEUM Registry of Record"
               width={220}
               height={64}
@@ -127,7 +140,11 @@ export function SiteFooter() {
             >
               verify.axeumai.com
             </a>
-            <Link to="/" hash="engage-the-registry" className="transition-colors hover:text-foreground">
+            <Link
+              to="/"
+              hash="engage-the-registry"
+              className="transition-colors hover:text-foreground"
+            >
               Engage the Registry
             </Link>
             <Link to="/" hash="market" className="transition-colors hover:text-foreground">
@@ -163,7 +180,6 @@ export function SiteFooter() {
           AXEUM™, Registry of Record™, Receipt of Record™, and Governed Orchestration™ are
           trademarks of Axeum Technologies, Inc. Patent pending. All rights reserved.
         </p>
-
       </div>
     </footer>
   );
