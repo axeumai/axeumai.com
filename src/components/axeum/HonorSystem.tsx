@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-const COSTS: { id: string; title: ReactNode; body: string }[] = [
+const COSTS: { id: string; title: ReactNode; body: ReactNode }[] = [
   {
     id: "handoff",
     title: (
