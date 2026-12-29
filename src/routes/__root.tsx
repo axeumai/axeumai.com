@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { ConsentBanner } from "@/components/axeum/ConsentBanner";
+import { SiteFooter, SiteNav } from "@/components/axeum/SiteChrome";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 // Google Analytics 4. Declared here so it lands in <head> on the server-rendered
@@ -23,20 +24,22 @@ const GA_MEASUREMENT_ID = "G-PY5CXN1NHJ";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+    <>
+      <SiteNav />
+      <main className="flex min-h-[70vh] flex-col items-center justify-center px-5 py-24 text-center">
+        <p className="eyebrow">404</p>
+        <h1 className="type-h1 mt-6 text-foreground">Page not found</h1>
+        <p className="type-lede mt-6 max-w-md text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
-        <div className="mt-6">
-          <Link to="/" className="btn-platinum px-4 py-2">
+        <div className="mt-10">
+          <Link to="/" className="btn-copper px-6 py-4">
             Go home
           </Link>
         </div>
-      </div>
-    </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
 
@@ -62,7 +65,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="btn-platinum px-4 py-2"
+            className="btn-copper px-4 py-2"
           >
             Try again
           </button>
@@ -100,6 +103,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
+      {
+        // Only the numerals on the three pillars.
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&text=I&display=swap",
       },
 
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },

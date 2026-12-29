@@ -1,11 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { useState } from "react";
+
 import { SiteNav, SiteFooter } from "@/components/axeum/SiteChrome";
-import { Hero } from "@/components/axeum/Hero";
-import { HonorSystem, Definition } from "@/components/axeum/HonorSystem";
-import { Market } from "@/components/axeum/Market";
-import { HowItWorks, Engage, RunningToday } from "@/components/axeum/HowItWorks";
 import { Contact } from "@/components/axeum/Contact";
+import { CityHero } from "@/components/home/CityHero";
+import { ReceiptTicker } from "@/components/home/ReceiptTicker";
+import { TamperDemo } from "@/components/home/TamperDemo";
+import { SealStory } from "@/components/home/SealStory";
+import { Ladder, Pillars, RunningNow, Ways } from "@/components/home/Closing";
 
 const TITLE = "AXEUM — Registry of Record for the Autonomous Economy";
 const DESCRIPTION =
@@ -74,17 +77,19 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [paused, setPaused] = useState(false);
   return (
     <div className="min-h-screen">
       <SiteNav />
       <main>
-        <Hero />
-        <HonorSystem />
-        <Definition />
-        <Market />
-        <HowItWorks />
-        <Engage />
-        <RunningToday />
+        <CityHero paused={paused} onPause={() => setPaused((v) => !v)} />
+        <ReceiptTicker paused={paused} />
+        <TamperDemo />
+        <SealStory />
+        <Ladder />
+        <Pillars />
+        <RunningNow />
+        <Ways />
         <Contact />
       </main>
       <SiteFooter />

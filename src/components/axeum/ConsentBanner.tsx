@@ -53,7 +53,7 @@ export function ConsentBanner() {
           <p id="consent-title" className="eyebrow">
             Analytics consent
           </p>
-          <p className="mt-3 text-[0.85rem] leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-[0.875rem] leading-relaxed text-muted-foreground">
             We use Google Analytics to measure how this site is used. Nothing is stored on your
             device until you choose. We run no advertising, no remarketing, and no cross-site
             profiling, and we never sell or share this data. See our{" "}
@@ -78,7 +78,7 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={() => choose("granted")}
-            className="btn-platinum min-h-11 px-5 py-3"
+            className="btn-copper min-h-11 px-5 py-3"
           >
             Accept analytics
           </button>

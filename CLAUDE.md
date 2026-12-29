@@ -99,7 +99,7 @@ bun install          bunx tsc --noEmit       bun run build       bun run dev
 There is **no database**. There is no Supabase, and there must not be — see
 "Inherited scaffolding" below.
 
-## BRAND IDENTITY v4.0 (COM-007 v4.0.0, applied 2026-12-28)
+## BRAND IDENTITY v4.1 (COM-007 v4.1.0; v4.0 applied 2026-12-28)
 
 Ratified by the CEO 2026-12-28 (UTC). Canon: `axeum-docs/commercial/com-007-brand-identity.md`.
 If anything here disagrees with that file, the file wins (until the v4.0.0 amendment merges
@@ -109,8 +109,9 @@ there, it still reads v3.1.4 and v4.0 governs this site).
   (`.on-obsidian`, was `.on-slate`) is the footer and the dark bands.
 - **Tokens live in `src/styles.css`.** `.on-obsidian` and `.on-oxide` re-scope the
   semantic tokens. `text-copper` is Copper Ink on light and Satin Sand on dark.
-- **Buttons:** primary is `btn-platinum` (Liquid Platinum, Ink text), secondary is
-  `btn-steel`. Copper-metal buttons belong to axeumFLOW only.
+- **Buttons are metal:** primary is `btn-copper` (polished copper, Ink text), secondary is
+  `btn-steel` (brushed platinum). Same CSS as `.btn-copper` / `.btn-steel` in
+  axeum-csuite `globals.css`; change them together.
 - **Materials:** `plate`, `plate-aluminium`, `plaque`, `plate-dark` (10–12px radius) and
   `well` (2px). Gradients are only these materials and the Conductor's Line, never
   decoration. No background grid. Cyan is not a UI colour.
@@ -126,10 +127,15 @@ there, it still reads v3.1.4 and v4.0 governs this site).
   "third-party witness". ARI means Atomic Receipt Infrastructure; ERI is retired.
   `terms.tsx` still lists "ERI™" because that application is still pending, a
   legal-text change, not ours.
+- **Smallest text is 12px** (data and labels); body is 15px or more; form fields are 16px, or
+  iPhones zoom the page. The full menu shows from 1280px; below that it is the menu button.
 - **Static legal pages** (`public/hipaa-notice.html`, `public/acceptable-use.html`) carry
   their own copy of the tokens; restyle them with the site.
-- **Not built:** the telemetry strip, the hero film, market loops, receipt ticker and
-  the Atomic Proof Cube. The Entra/Teams files in `public/branding/` still carry the old
+- **Home page (redesign, `src/components/home/`):** `city-scene.ts` is the hero, a city drawn
+  live with three.js (no footage, no real building); `seal-scene.ts` is the scroll-driven
+  receipt. Both load on demand, stop off screen, and fall back to a still picture. Entries in
+  `receipts.ts` are illustrative and must stay labelled so; only `REAL_RECEIPT` is real.
+- **Not built:** the telemetry strip, market loops with people, and the Atomic Proof Cube. The Entra/Teams files in `public/branding/` still carry the old
   palette (consumed externally).
 - **Sister surface:** `verify.axeumai.com` (repo `axeum-verify`, Technology's) moved to
   v4.0 at the same time.
