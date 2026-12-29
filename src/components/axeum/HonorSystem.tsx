@@ -8,7 +8,12 @@ const COSTS: { id: string; title: ReactNode; body: string }[] = [
         Every handoff <span className="whitespace-nowrap">re-asks</span> the question.
       </>
     ),
-    body: "Who is authorized, under what authority, with what instrument — re-established from zero, system after system.",
+    body: (
+      <>
+        Who is authorized, under what authority, with what instrument —{" "}
+        <span className="whitespace-nowrap">re-established</span> from zero, system after system.
+      </>
+    ),
   },
   {
     id: "disputes",
