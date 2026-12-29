@@ -594,3 +594,182 @@
   color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
   letter-spacing: 0.05em;
 }
+
+/* ---------- Home page ---------- */
+
+@utility hero-title {
+  font-size: clamp(2.125rem, 1.25rem + 2.9vw, 4.25rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@utility statement {
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+
+@utility text-steel {
+  color: var(--steel-mid);
+}
+
+@utility text-steel-mid {
+  color: var(--ironclad-grey);
+}
+
+@utility ladder-name {
+  font-size: clamp(2.75rem, 1.5rem + 6vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+@utility count {
+  font-size: clamp(3.25rem, 14.2vw, 14rem);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+}
+
+/* Scrims that keep words readable over a moving picture. */
+@utility hero-shade {
+  background:
+    linear-gradient(90deg, rgb(11 16 29 / 82%) 0%, rgb(11 16 29 / 58%) 36%, rgb(11 16 29 / 0%) 64%),
+    linear-gradient(0deg, rgb(11 16 29 / 45%) 0%, rgb(11 16 29 / 0%) 24%);
+
+  @media (width < 64rem) {
+    background: linear-gradient(
+      0deg,
+      rgb(11 16 29 / 96%) 0%,
+      rgb(11 16 29 / 86%) 48%,
+      rgb(11 16 29 / 0%) 78%
+    );
+  }
+}
+
+@utility story-shade {
+  background: linear-gradient(90deg, var(--obsidian) 43%, rgb(11 16 29 / 0%) 58%);
+
+  @media (width < 64rem) {
+    background: linear-gradient(0deg, var(--obsidian) 36%, rgb(11 16 29 / 0%) 52%);
+  }
+}
+
+@utility count-shade {
+  background: linear-gradient(0deg, rgb(11 16 29 / 94%) 0%, rgb(11 16 29 / 30%) 70%);
+}
+
+/* A receipt opening on a roof. Anchored to the point the light line lands on. */
+.seal-tag {
+  position: absolute;
+  max-width: 15rem;
+  margin: -4.6rem 0 0 1.1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--oxide-edge);
+  border-top: 2px solid var(--sovereign-copper);
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 55%);
+  animation: seal-tag 3.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.seal-tag::before {
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  bottom: -1.1rem;
+  width: 1.1rem;
+  height: 1.4rem;
+  border-left: 1px solid var(--sovereign-copper);
+  border-top: 1px solid var(--sovereign-copper);
+}
+
+@keyframes seal-tag {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  12%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.ticker {
+  animation: ticker 85s linear infinite;
+  will-change: transform;
+}
+
+.ticker[data-paused],
+.ticker:hover,
+.ticker:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.aisle {
+  animation: aisle 24s ease-in-out infinite alternate;
+  transform-origin: 53% 47%;
+}
+
+@keyframes aisle {
+  to {
+    transform: scale(1.45);
+  }
+}
+
+.way-panel {
+  animation: way-panel 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes way-panel {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Entrances. Only used where scripting is on, so nothing is ever left hidden. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .rise > *,
+  .ladder-row {
+    opacity: 0;
+    transform: translateY(48px);
+    transition:
+      opacity 0.8s,
+      transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .rise > :nth-child(2) {
+    transition-delay: 0.14s;
+  }
+
+  .rise > :nth-child(3) {
+    transition-delay: 0.28s;
+  }
+
+  .rise.is-in > *,
+  .ladder.is-in .ladder-row {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker,
+  .aisle,
+  .way-panel,
+  .seal-tag {
+    animation: none;
+  }
+}

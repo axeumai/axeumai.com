@@ -131,8 +131,11 @@ there, it still reads v3.1.4 and v4.0 governs this site).
   iPhones zoom the page. The full menu shows from 1280px; below that it is the menu button.
 - **Static legal pages** (`public/hipaa-notice.html`, `public/acceptable-use.html`) carry
   their own copy of the tokens; restyle them with the site.
-- **Not built:** the telemetry strip, the hero film, market loops, receipt ticker and
-  the Atomic Proof Cube. The Entra/Teams files in `public/branding/` still carry the old
+- **Home page (redesign, `src/components/home/`):** `city-scene.ts` is the hero, a city drawn
+  live with three.js (no footage, no real building); `seal-scene.ts` is the scroll-driven
+  receipt. Both load on demand, stop off screen, and fall back to a still picture. Entries in
+  `receipts.ts` are illustrative and must stay labelled so; only `REAL_RECEIPT` is real.
+- **Not built:** the telemetry strip, market loops with people, and the Atomic Proof Cube. The Entra/Teams files in `public/branding/` still carry the old
   palette (consumed externally).
 - **Sister surface:** `verify.axeumai.com` (repo `axeum-verify`, Technology's) moved to
   v4.0 at the same time.
