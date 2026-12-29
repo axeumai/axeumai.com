@@ -43,11 +43,9 @@ function ReceiptCard() {
         />
         <div className="relative">
           <div className="flex items-center justify-between border-b border-border px-6 py-4">
-            <span className="eyebrow">
-              Receipt of Record<sup className="align-super text-[0.7em]">™</sup>
-            </span>
+            <span className="eyebrow">Receipt of Record™</span>
             {/* Seal status: a word in the system voice, never a state colour (COM-007 §03 rule 6, §06). */}
-            <span className="inline-flex items-center gap-2 font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-signal">
+            <span className="inline-flex items-center gap-2 font-mono text-[0.75rem] font-medium uppercase tracking-[0.16em] text-signal">
               <span aria-hidden className="size-1.5 rounded-full bg-seal" />
               Sealed
             </span>
@@ -56,7 +54,7 @@ function ReceiptCard() {
           <dl className="divide-y divide-border">
             {DIMENSIONS.map((d) => (
               <div key={d.label} className="flex items-baseline justify-between gap-6 px-6 py-4">
-                <dt className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-muted-foreground">
+                <dt className="font-mono text-[0.75rem] uppercase tracking-[0.2em] text-muted-foreground">
                   {d.label}
                 </dt>
                 <dd
@@ -70,10 +68,10 @@ function ReceiptCard() {
           </dl>
 
           <figcaption className="border-t border-border bg-background/50 px-6 py-5">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">
+            <p className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-muted-foreground">
               The Registry holds headers, never content. The redaction is the message.
             </p>
-            <div className="mt-4 grid gap-3 font-mono text-[0.72rem] sm:grid-cols-[1fr_auto]">
+            <div className="mt-4 grid gap-3 font-mono text-[0.75rem] sm:grid-cols-[1fr_auto]">
               <div>
                 <span className="block text-muted-foreground">Receipt ID</span>
                 <span className="block break-words text-foreground">
@@ -88,7 +86,7 @@ function ReceiptCard() {
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
               {/* The receipt chip (RAT-038): a Verification Green tile with its glyph in Oxide,
                 and the label in Porcelain. Oxide only. */}
-              <span className="inline-flex items-center gap-3 text-[0.85rem] font-semibold text-foreground">
+              <span className="inline-flex items-center gap-3 text-[0.875rem] font-semibold text-foreground">
                 <span
                   aria-hidden
                   className="grid size-6 place-items-center rounded-[3px] bg-leaf-completed text-[0.8rem] font-bold text-background"
@@ -101,7 +99,7 @@ function ReceiptCard() {
                 href={verifyUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-foreground underline decoration-copper decoration-1 underline-offset-4 transition-colors hover:text-copper"
+                className="group inline-flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-foreground underline decoration-copper decoration-1 underline-offset-4 transition-colors hover:text-copper"
               >
                 Verify this receipt
                 <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
@@ -121,11 +119,11 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden">
       <div className="shell relative grid items-center gap-12 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:py-28">
         <div>
-          <p className="eyebrow">Trust Infrastructure · The record layer</p>
+          <p className="eyebrow max-sm:tracking-[0.1em]">Trust Infrastructure · The record layer</p>
           <h1 className="type-h1 mt-6 lg:text-[clamp(2.125rem,3.2vw,3.125rem)] text-foreground">
-            AXEUM<sup className="align-super text-[0.4em]">™</sup> is the Registry of{" "}
+            AXEUM<sup className="tm">™</sup> is the Registry of{" "}
             <span className="conductor-under">Record</span>
-            <sup className="align-super text-[0.4em]">™</sup> for the autonomous economy.
+            <sup className="tm">™</sup> for the autonomous economy.
           </h1>
           <p className="type-lede mt-8 max-w-xl text-muted-foreground">
             Every system in the modern stack is the sole witness to its own actions.{" "}
@@ -137,7 +135,7 @@ export function Hero() {
               href={verifyUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-platinum group px-6 py-4"
+              className="btn-copper group px-6 py-4"
             >
               Watch a real receipt verify — no account required
               <span aria-hidden className="transition-transform group-hover:translate-x-1">
