@@ -16,6 +16,7 @@ export function CityHero({ paused, onPause }: { paused: boolean; onPause: () => 
   const canvas = useRef<HTMLCanvasElement>(null);
   const pausedRef = useRef(paused);
   const [live, setLive] = useState(false);
+  const copy = useRef<HTMLDivElement>(null);
   const [tags, setTags] = useState<Tag[]>([]);
   const reduced = useReducedMotion();
   pausedRef.current = paused;
@@ -86,8 +87,20 @@ export function CityHero({ paused, onPause }: { paused: boolean; onPause: () => 
         onSeal: ({ x, y }) => {
           const w = el.clientWidth;
           const h = el.clientHeight;
-          const min = w < 1024 ? 0.12 : 0.44; // keep clear of the headline
-          if (clock - lastTag < 1.5 || x < w * min || x > w - 250 || y < 70 || y > h * 0.8) return;
+          if (clock - lastTag < 1.5 || x < 16 || x > w - 250 || y < 90 || y > h * 0.8) return;
+          // The tag sits above and right of its roof. Skip it where it would touch the copy.
+          const box = el.getBoundingClientRect();
+          const range = document.createRange();
+          for (const node of copy.current?.children ?? []) {
+            range.selectNodeContents(node);
+            const r = range.getBoundingClientRect();
+            const clear =
+              x > r.right - box.left + 16 ||
+              x + 260 < r.left - box.left ||
+              y + 16 < r.top - box.top ||
+              y - 90 > r.bottom - box.top;
+            if (!clear) return;
+          }
           lastTag = clock;
           const id = tagId++;
           setTags((t) => [...t.slice(-2), { id, x, y, text: TAGS[id % TAGS.length]! }]);
@@ -152,7 +165,7 @@ export function CityHero({ paused, onPause }: { paused: boolean; onPause: () => 
         </div>
 
         <div className="shell relative flex h-full flex-col justify-end pb-10 lg:justify-center lg:pb-0">
-          <div className="max-w-[46rem]">
+          <div ref={copy} className="max-w-[46rem]">
             <h1 className="hero-title text-foreground">
               AXEUM<sup className="tm">™</sup> is the Registry of{" "}
               <span className="conductor-under">Record</span>
