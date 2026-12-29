@@ -58,7 +58,7 @@ export function SiteNav() {
             href="https://verify.axeumai.com/RCP-mt05uoxo-6340c2af44b9f5ed"
             target="_blank"
             rel="noreferrer"
-            className="btn-platinum group whitespace-nowrap px-3 py-2.5 text-[0.6875rem] tracking-[0.04em] sm:px-4 sm:text-[0.8125rem] sm:tracking-[0.08em]"
+            className="btn-copper group whitespace-nowrap px-3 py-2.5 text-[0.6875rem] tracking-[0.04em] sm:px-4 sm:text-[0.8125rem] sm:tracking-[0.08em]"
           >
             Verify a receipt
             <span

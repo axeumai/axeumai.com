@@ -109,8 +109,9 @@ there, it still reads v3.1.4 and v4.0 governs this site).
   (`.on-obsidian`, was `.on-slate`) is the footer and the dark bands.
 - **Tokens live in `src/styles.css`.** `.on-obsidian` and `.on-oxide` re-scope the
   semantic tokens. `text-copper` is Copper Ink on light and Satin Sand on dark.
-- **Buttons:** primary is `btn-platinum` (Liquid Platinum, Ink text), secondary is
-  `btn-steel`. Copper-metal buttons belong to axeumFLOW only.
+- **Buttons are metal:** primary is `btn-copper` (polished copper, Ink text), secondary is
+  `btn-steel` (brushed platinum). Same CSS as `.btn-copper` / `.btn-steel` in
+  axeum-csuite `globals.css`; change them together.
 - **Materials:** `plate`, `plate-aluminium`, `plaque`, `plate-dark` (10–12px radius) and
   `well` (2px). Gradients are only these materials and the Conductor's Line, never
   decoration. No background grid. Cyan is not a UI colour.

@@ -31,7 +31,7 @@ function NotFoundComponent() {
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
-          <Link to="/" className="btn-platinum px-4 py-2">
+          <Link to="/" className="btn-copper px-4 py-2">
             Go home
           </Link>
         </div>
@@ -62,7 +62,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="btn-platinum px-4 py-2"
+            className="btn-copper px-4 py-2"
           >
             Try again
           </button>

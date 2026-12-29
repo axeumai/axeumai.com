@@ -184,7 +184,7 @@ export function RunningToday() {
               href="https://verify.axeumai.com/RCP-mt05uoxo-6340c2af44b9f5ed"
               target="_blank"
               rel="noreferrer"
-              className="btn-platinum group mt-8 px-5 py-3"
+              className="btn-copper group mt-8 px-5 py-3"
             >
               Verify a production receipt
               <span aria-hidden className="transition-transform group-hover:translate-x-0.5">

@@ -78,7 +78,7 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={() => choose("granted")}
-            className="btn-platinum min-h-11 px-5 py-3"
+            className="btn-copper min-h-11 px-5 py-3"
           >
             Accept analytics
           </button>

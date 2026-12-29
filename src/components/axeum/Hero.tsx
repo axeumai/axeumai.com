@@ -137,7 +137,7 @@ export function Hero() {
               href={verifyUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-platinum group px-6 py-4"
+              className="btn-copper group px-6 py-4"
             >
               Watch a real receipt verify — no account required
               <span aria-hidden className="transition-transform group-hover:translate-x-1">

@@ -22,8 +22,8 @@ the changelog is `HISTORY.md`.
   Granting them is a privacy-policy change, not a code change.
 
 - **Brand Identity v4.0 is the design standard** (CEO-ratified 2026-12-28; COM-007
-  v4.0.0). Porcelain and Obsidian, Inter and JetBrains Mono, Liquid Platinum primary
-  button; Oxide is for receipt state only; the wordmark is artwork, never live text.
+  v4.0.0). Porcelain and Obsidian, Inter and JetBrains Mono, polished copper
+  primary button; Oxide is for receipt state only; the wordmark is artwork, never live text.
   Detail in `CLAUDE.md` "BRAND IDENTITY v4.0".
 - **"Execution Receipt" is retired wording.** ERI → ARI (Atomic Receipt
   Infrastructure) per DEF-001 v1.2.0; the object is a *Receipt* / *Receipt of

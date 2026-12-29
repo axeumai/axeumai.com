@@ -224,7 +224,7 @@ export function Contact() {
           <button
             type="submit"
             disabled={pending || submitted || !terms}
-            className="btn-platinum group mt-8 px-6 py-4"
+            className="btn-copper group mt-8 px-6 py-4"
           >
             {submitted ? "Request registered" : pending ? "Registering…" : "Request access"}
             <span aria-hidden className="transition-transform group-hover:translate-x-1">
