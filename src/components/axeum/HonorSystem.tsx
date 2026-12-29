@@ -1,17 +1,27 @@
-const COSTS = [
+import type { ReactNode } from "react";
+
+const COSTS: { id: string; title: ReactNode; body: string }[] = [
   {
-    title: "Every handoff re-asks the question.",
+    id: "handoff",
+    title: (
+      <>
+        Every handoff <span className="whitespace-nowrap">re-asks</span> the question.
+      </>
+    ),
     body: "Who is authorized, under what authority, with what instrument — re-established from zero, system after system.",
   },
   {
+    id: "disputes",
     title: "Disputes resolve to inference.",
     body: "Logs are reconstructed after the fact, and none are binding — the truth becomes whoever's lawyers are louder.",
   },
   {
+    id: "liability",
     title: "Liability lands on whichever party can least credibly deny it.",
     body: "Not whichever party actually owned the action.",
   },
   {
+    id: "regulators",
     title: "Regulators receive narrative, not record.",
     body: "Compliance becomes performance, not proof.",
   },
@@ -60,10 +70,12 @@ export function HonorSystem() {
           <ol className="divide-y divide-border border-y border-border">
             {REMOVALS.map((r) => (
               <li key={r.k} className="flex gap-6 py-5">
-                <span className="font-mono text-[0.72rem] text-copper">{r.k}</span>
+                <span className="font-mono text-[0.75rem] text-copper">{r.k}</span>
                 <div>
                   <p className="font-semibold text-foreground">{r.t}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{r.d}</p>
+                  <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                    {r.d}
+                  </p>
                 </div>
               </li>
             ))}
@@ -73,9 +85,11 @@ export function HonorSystem() {
         <p className="eyebrow mt-20">What that costs, every day</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {COSTS.map((c) => (
-            <article key={c.title} className="plate p-8">
+            <article key={c.id} className="plate p-8">
               <h3 className="type-h3 text-foreground">{c.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                {c.body}
+              </p>
             </article>
           ))}
         </div>
@@ -123,8 +137,8 @@ export function Definition() {
         <div>
           <p className="eyebrow">What AXEUM Is</p>
           <h2 className="mt-6 type-h2">
-            We register each action — and the ownership and conditions of that action — at the moment
-            it occurs.
+            We register each action — and the ownership and conditions of that action — at the
+            moment it occurs.
           </h2>
           <div className="mt-8 space-y-6 text-base leading-relaxed text-muted-foreground">
             <p>
@@ -137,8 +151,8 @@ export function Definition() {
               those facts, not by the Registry.
             </p>
             <p>
-              A self-witnessed log is one side of the story, changeable by the side that wrote it. An
-              independently witnessed record is a fact — sealed at the moment it occurred,
+              A self-witnessed log is one side of the story, changeable by the side that wrote it.
+              An independently witnessed record is a fact — sealed at the moment it occurred,
               attributable, non-repudiable.
             </p>
             <p>
@@ -159,7 +173,9 @@ export function Definition() {
               <li key={n.t} className="py-5">
                 <p className="font-semibold text-foreground">{n.t}</p>
                 {n.d ? (
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{n.d}</p>
+                  <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                    {n.d}
+                  </p>
                 ) : null}
               </li>
             ))}

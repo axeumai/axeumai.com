@@ -71,9 +71,9 @@ export function HowItWorks() {
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s) => (
             <article key={s.n} className="plate p-8">
-              <span className="font-mono text-[0.7rem] text-copper">{s.n}</span>
+              <span className="font-mono text-[0.75rem] text-copper">{s.n}</span>
               <h3 className="mt-4 type-h3 text-foreground">{s.t}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">{s.d}</p>
             </article>
           ))}
         </div>
@@ -112,10 +112,10 @@ export function Engage() {
                 <dl className="divide-y divide-border border-y border-border">
                   {m.rows.map(([k, v]) => (
                     <div key={k} className="flex flex-col gap-1 py-4 sm:flex-row sm:gap-8">
-                      <dt className="font-mono text-[0.66rem] uppercase tracking-[0.2em] text-muted-foreground sm:w-28 sm:shrink-0">
+                      <dt className="font-mono text-[0.75rem] uppercase tracking-[0.2em] text-muted-foreground sm:w-28 sm:shrink-0">
                         {k}
                       </dt>
-                      <dd className="text-sm leading-relaxed text-foreground">{v}</dd>
+                      <dd className="text-[0.9375rem] leading-relaxed text-foreground">{v}</dd>
                     </div>
                   ))}
                 </dl>
@@ -176,7 +176,7 @@ export function RunningToday() {
             </p>
           </div>
           <div className="border-l border-border pl-8">
-            <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted-foreground">
+            <p className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-muted-foreground">
               Measured · as of 1 December 2026
             </p>
 

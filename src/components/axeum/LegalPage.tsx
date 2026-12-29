@@ -27,7 +27,7 @@ export function LegalPage({
       <h1 className="type-h1 mt-4 text-foreground">
         {title}
       </h1>
-      <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground">
+      <p className="mt-4 font-mono text-[0.75rem] uppercase tracking-[0.16em] text-muted-foreground">
         Effective: {effective}
       </p>
       <span className="mt-6 block conductor-bar h-[2px] w-40" aria-hidden />

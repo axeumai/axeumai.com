@@ -52,7 +52,7 @@ const UNIVERSES = [
 
 export function Market() {
   return (
-    <section id="market" className="rule-top py-24">
+    <section id="market" className="rule-top pt-24">
       <div className="shell">
         <p className="eyebrow">The Market We Created</p>
         <h2 className="mt-6 max-w-4xl type-h2">
@@ -63,8 +63,9 @@ export function Market() {
         <div className="mt-14 grid gap-12 lg:grid-cols-[0.95fr_1.05fr]">
           <div className="order-2 space-y-6 text-base leading-relaxed text-muted-foreground lg:order-1">
             <p>
-              No adjacent category holds this record, and none can. All three can prove controls were
-              configured to exist; none can prove what a system actually produced, action by action.
+              No adjacent category holds this record, and none can. All three can prove controls
+              were configured to exist; none can prove what a system actually produced, action by
+              action.
             </p>
             <p>
               Trust Infrastructure sits beneath the application layer — beneath the record systems,
@@ -79,10 +80,12 @@ export function Market() {
           <ul className="order-1 grid gap-4 lg:order-2">
             {ADJACENT.map((a) => (
               <li key={a.t} className="flex flex-col plate gap-2 p-6 sm:flex-row sm:gap-8">
-                <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-copper sm:w-40 sm:shrink-0">
+                <span className="font-mono text-[0.75rem] uppercase tracking-[0.2em] text-copper sm:w-40 sm:shrink-0">
                   {a.t}
                 </span>
-                <span className="text-sm leading-relaxed text-muted-foreground">{a.d}</span>
+                <span className="text-[0.9375rem] leading-relaxed text-muted-foreground">
+                  {a.d}
+                </span>
               </li>
             ))}
           </ul>
@@ -108,7 +111,7 @@ export function Market() {
                   >
                     {row.a}
                   </span>
-                  <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground">
+                  <span className="font-mono text-[0.75rem] uppercase tracking-[0.2em] text-muted-foreground">
                     is to
                   </span>
                   <span
@@ -124,7 +127,7 @@ export function Market() {
               );
             })}
           </div>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-6 max-w-2xl text-[0.9375rem] leading-relaxed text-muted-foreground">
             None of them sell software to the parties they serve; each is the thing those parties
             resolve against.
           </p>
@@ -144,8 +147,7 @@ export function Market() {
         <div
           className="absolute inset-0"
           style={{
-            background:
-              "linear-gradient(180deg, rgb(11 16 29 / 90%) 0%, rgb(11 16 29 / 62%) 100%)",
+            background: "linear-gradient(180deg, rgb(11 16 29 / 90%) 0%, rgb(11 16 29 / 62%) 100%)",
           }}
         />
         <div className="shell relative py-24">
@@ -157,9 +159,9 @@ export function Market() {
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {UNIVERSES.map((u) => (
               <article key={u.n} className="plate-dark p-8">
-                <span className="font-mono text-[0.7rem] text-copper">{u.n}</span>
+                <span className="font-mono text-[0.75rem] text-copper">{u.n}</span>
                 <h3 className="mt-4 type-h3 text-foreground">{u.t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{u.d}</p>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">{u.d}</p>
               </article>
             ))}
             <div className="flex items-center p-8">

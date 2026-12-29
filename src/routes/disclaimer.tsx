@@ -60,7 +60,7 @@ function DisclaimerRoute() {
           <LegalH2>Registry of Record — Non-Trust Stance</LegalH2>
           <p>
             <strong className="text-foreground">AXEUM is not a trust layer.</strong> The AXEUM
-            Registry of Record<sup className="align-super text-[0.7em]">™</sup> is a sealed
+            Registry of Record™ is a sealed
             record-keeping infrastructure designed to produce verifiable, tamper-evident evidence of
             events, transactions, and device outputs. It is built to be verified, not trusted.
           </p>

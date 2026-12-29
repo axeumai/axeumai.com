@@ -218,7 +218,7 @@
   --accent-foreground: var(--porcelain);
   --border: rgb(148 163 184 / 28%);
   --input: var(--ironclad-grey);
-  --ring: var(--satin-sand);
+  --ring: var(--copper-highlight);
   --rule: rgb(148 163 184 / 28%);
   background-color: var(--obsidian);
   color: var(--porcelain);
@@ -243,7 +243,7 @@
   --accent-foreground: var(--porcelain);
   --border: var(--oxide-edge);
   --input: var(--oxide-edge);
-  --ring: var(--witness-green);
+  --ring: var(--copper-highlight);
   --rule: var(--oxide-line);
   background-color: var(--oxide);
   color: var(--porcelain);
@@ -552,11 +552,37 @@
 @utility field {
   border: 1px solid var(--input);
   border-radius: 10px;
-  background: var(--plate-white);
+  background-color: var(--plate-white);
+
+  font-size: 1rem; /* 16px: iPhones zoom the page when a smaller field is tapped */
 
   &:focus {
     border-color: var(--copper-ink);
   }
+
+  &[aria-invalid="true"] {
+    border-color: var(--error-burgundy);
+  }
+}
+
+@utility field-select {
+  appearance: none;
+  padding-right: 2.75rem !important; /* beats the shared px- class, so text stops before the arrow */
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23404c56' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+}
+
+/* The trademark sign beside a capital headline, level with the top of the letters. */
+@utility tm {
+  position: relative;
+  top: -1.1em;
+  margin-left: 0.08em;
+  font-size: 0.4em;
+  line-height: 0;
+  letter-spacing: 0;
+  vertical-align: baseline;
 }
 
 @utility copper-text {
