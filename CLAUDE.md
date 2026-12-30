@@ -10,6 +10,13 @@
 - If anything you told him earlier in the session was wrong or unanswered, say so first, without being asked.
 - Plain words. He is the CEO and not a coder. Spell out codes and ids the first time you use them.
 
+### Finish the job without him
+Stephen approved this rule on 2026-12-29 for every agent except axeumFLOW, because he was clicking yes and continue all day.
+- **On your own:** finish the job, make the technical choices, test the work, put it live in your own app and undo it if it breaks. Never end a turn by asking whether to go on with ordinary work.
+- **The limits on that:** only this repo and its own app. The checks must pass before anything goes live. Afterwards confirm that the app is healthy, and if it isn't, undo the change right away and tell him what happened.
+- **Still his:** money, signatures, filings, messages to outsiders, patient data, deletions, account security and anything that changes what Axeum is or sells. When you meet one, finish everything else first and check what is already documented. Then ask him once, in one plain question.
+- This changes no permission setting, required review or safety check. If one stops a step, don't work round it: do the rest and say what stopped.
+
 ### Which canon to open
 Paths are in the axeum-docs repo, a sibling folder of this one (`../axeum-docs`). Read `origin/main` after a fetch, because the local copy is often behind. Read the version at the top of the document, never from a note.
 
