@@ -1,17 +1,16 @@
 # HANDOFF — axeumai.com
 
-**Last session:** 2026-12-01 → 2026-12-09 · marketing-agent (MKT)
-**State:** `main` == `origin/main` at `49c968f` (wrap `867169c` + lint fix). Brand Identity v3.1 (`5d9a0aa`) is
-live (verified 200, Plex served, consent default before GTM loader). Only
-`.claude/settings.json` is modified in the working tree — **not mine, not
-committed, leave it.** Sister repo `axeum-verify` is also clean and live.
-
-**2026-12-28:** Brand Identity v4.0 supersedes v3.1 on this site and on verify; see
-`CLAUDE.md` and `HISTORY.md`. The v3.1 notes below are history.
+**Last session of site work:** 2026-12-27, Brand Identity v4.0 (`2fd0dab`), live. The session
+before that ran 2026-12-01 to 2026-12-09. The v3.1 notes below are history.
+**2026-12-29:** only the agent's instructions were rewritten. No site code changed.
+On Stephen's computer `.claude/settings.json` may show as modified. It is not this agent's
+change: do not commit it.
 
 ## First action for the next session
 
-Ask the CEO what he wants worked on. Do **not** open with an audit. Health check:
+Look at the open pull requests, then do what he asked. The new home page (pull request 5,
+which contains pull request 4) waits for his yes before it goes live. Do **not** open with an
+audit. Health check:
 
 ```sh
 curl -s https://axeumai.com/ -o /dev/null -w "%{http_code}\n"
@@ -26,13 +25,12 @@ curl -s https://verify.axeumai.com/ -o /dev/null -w "%{http_code}\n"
 3. `axeum-docs/commercial/com-007-brand-identity.md` §03–§05 and §09 — the file wins
    over any chat paste.
 
-## HOP inbox (ops lane), as of 2026-12-09
+## Waiting on another agent
 
-Empty — nothing open addressed to this lane. (2026-12-06 it held HOP-OPS-421, a CEO
-request for GoDaddy DKIM records and AWS SES production access, and HOP-TECH-492,
-Technology to Operations; both are the axeum-docs seat's / CEO's, not this repo's.)
+Nothing. This repo sends no HOPs and has no inbox. When work here needs another agent, write
+who, what and why in this section.
 
-## What this session did
+## What the 2026-12-01 to 2026-12-09 session did
 
 - **axeumai.com → Brand Identity v3.1** (`5d9a0aa`): white-led, Plex type, copper+Ink
   CTAs, lockup artwork, Oxide only for the hero receipt card, static legal pages
@@ -49,17 +47,17 @@ Technology to Operations; both are the axeum-docs seat's / CEO's, not this repo'
 | # | Item | State |
 | --- | --- | --- |
 | 1 | `bun run lint` | **Checked.** `eslint src`: 1,899 problems, 1,887 are CRLF-vs-LF (`core.autocrlf=true` checkout; committed blobs are LF, so CI is unaffected). The 5 real Prettier errors, all in `HowItWorks.tsx`, were fixed in this wrap. The 7 left are `react-refresh/only-export-components` warnings in `ui/*` and `LegalPage.tsx`, inherited, not mine. `eslint .` crashes if a `.remember/tmp` lock file vanishes mid-scan: run `eslint src`. |
-| 2 | Startup step 5 (verify persona in Registry Console) | **FAILED.** `operations.axeumai.com/dashboard/directory` returns 307 to login. `actor.csv` was retired 2026-09-24 — the old "MKT not in actor.csv" item is overtaken, do not chase it. Needs a logged-in look. |
-| 3 | Confirm "we stand as the witness their buyer can rely on" (`HonorSystem.tsx:148`) against COM-011 | **OPEN — CEO/positioning.** I removed only "third-party"; the sentence is positioning copy. |
-| 4 | `terms.tsx:102` lists "ERI™" | **DEFERRED — CEO / Law.** The ERI application is pending (response due 2026-12-26). Legal text, not an engineering edit. |
+| 2 | The agent's seat in the registry | **DONE 2026-12-29.** Read from the registry database: ACT-0174, role code AWEBSA, reporting to ACT-0025. It has no prompt there, so `CLAUDE.md` is the brief. |
+| 3 | "we stand as the witness their buyer can rely on" (`HonorSystem.tsx`) | **Checked against canon 2026-12-29.** It retires only "third-party witness", and the Lexicon still says "Registry as Witness". No change needed. |
+| 4 | `terms.tsx` lists "ERI™" and "Execution Receipts™" | **Stephen's.** Legal text, not an engineering edit. He handles the trademarks himself. |
 | 5 | Failed verification uses Gap Red on verify | **OPEN — CEO/canon ruling.** RAT-038 has no "verification failed" state; Gap Red is the closest Oxide-safe colour, used provisionally. |
 | 6 | Cover-seal previews sit inside the Oxide well on verify | **OPEN — design call.** Seals carry their own slate/white grounds; schema says no copper/marketing inside a well. |
-| 7 | Not built from COM-007 v4.0 | **DEFERRED.** Hero film, market loops, receipt ticker, telemetry strip, Atomic Proof Cube: the later redesign. |
+| 7 | Not built from COM-007 v4.0 | Pull request 5 builds the moving city header and the receipt ticker. Still not built: market loops, telemetry strip, Atomic Proof Cube. |
 | 8 | Entra/Teams files in `public/branding/` still old palette | **DEFERRED.** Consumed externally by Entra. |
 | 9 | Consent banner Reject/Accept weighting | **DEFERRED — CEO.** Accept is the primary button; Decline is the secondary one. Unchanged decision. |
 | 10 | GA4 receiving data | **UNVERIFIABLE** from here (GA UI only). |
-| 11 | Vercel preview-scope env vars | **BLOCKED** (CLI needs interactive branch prompt). |
-| 12 | Draft PR #1 "Install Vercel Web Analytics" (opened 2026-03-31) | Not mine. Open draft, untouched. |
+| 11 | Vercel preview settings for the contact form | **Still missing**, checked in Vercel 2026-12-29. A form send from a preview site fails. The command line needs a person at the keyboard; try the Vercel connector. |
+| 12 | Draft PR #1 "Install Vercel Web Analytics" (opened 2026-03-31) | Edits pages that no longer exist and adds tracking the privacy policy doesn't name. Close it. |
 | 13 | UNCOMMITTED WORK | `.claude/settings.json` modified — not mine; do not commit or widen it. |
 
 ## Do not
@@ -70,6 +68,5 @@ Technology to Operations; both are the axeum-docs seat's / CEO's, not this repo'
   receipt-state colour anywhere but Oxide, and never without a glyph and a label.
 - Do not restore "Execution Receipt" wording, or the 1,234,443 count.
 - Do not redraw the lockup; use the masters.
-- Do not report other lanes' HOPs to the CEO (HOP-ORC-105/106/107 are Brad's).
+- Do not report another agent's open items to the CEO.
 - Push to `main` **is** a production deploy.
-- `CLAUDE.md` has inherited markdownlint warnings in the governance header; leave them.

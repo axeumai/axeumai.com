@@ -23,16 +23,17 @@ Push to `main`. Vercel builds from source and deploys to production
 automatically; there is no manual deploy step.
 
 The build **must** target Vercel. `vite.config.ts` pins
-`nitro: { preset: "vercel" }`; without it the build silently produces a
-Cloudflare Worker that Vercel cannot run. A correct build leaves
+`nitro: { preset: "vercel" }`; without it the build produces a Cloudflare Worker
+that Vercel cannot run. `scripts/check-nitro-preset.mjs` fails the build if the pin goes. A correct build leaves
 `.vercel/output/config.json` and no `.output/server/wrangler.json`.
 
 ## Brand
 
-The site follows Brand Identity v3.1 (COM-007 v3.1.0): white-led, IBM Plex type,
-Sovereign Copper CTA with Ink text, lockup artwork in `public/branding/`. Design
-tokens are in `src/styles.css`; `.on-slate` and `.on-oxide` scope the dark grounds.
-Oxide is reserved for receipt state and telemetry, never marketing copy.
+The site follows Brand Identity v4.0: Porcelain leads, Obsidian is the dark field, Inter and
+JetBrains Mono type, a Liquid Platinum main button, lockup artwork in `public/branding/`.
+Design tokens are in `src/styles.css`; `.on-obsidian` and `.on-oxide` scope the dark grounds.
+Oxide is reserved for receipt state and telemetry, never marketing copy. `CLAUDE.md` has the
+rules and any pending change.
 
 ## Routes
 

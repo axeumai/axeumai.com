@@ -77,15 +77,12 @@ the changelog is `HISTORY.md`.
 
 ## Identity and routing
 
-- **`actor_id MKT` is not in `actor.csv`.** Verified 2026-08-22: `grep -c ",MKT,"`
-  returns 0, as do `marketing-agent` and `axeumai.com` as an Application URL.
-  `CLAUDE.md` startup step 5 has never been satisfiable. Do not fix it by editing
-  the shared ~3,300-row CSV — a malformed append breaks every agent that parses it.
-- **This repo does not author HOPs.** axeumai.com is Pillar 4 — Operations, whose
-  public address is axeum-docs. Under the HOP routing table an inner repo does not
-  author outbound handoffs, and work inside its own pillar is not cross-pillar at
-  all. LOS-001 rule 3 makes lane ceremony opt-in for internal, reversible work.
-  Raise Operations-owned issues directly rather than manufacturing a lane code.
+- **The agent's seat is ACT-0174** (role code AWEBSA) in the actor registry, read from the
+  database 2026-12-29. "MKT" and "marketing-agent" were never registry rows, and `actor.csv`
+  is retired: never read or edit it.
+- **This repo does not author HOPs.** axeumai.com is inside Pillar 4, Operations, whose
+  public address is axeum-docs. When work needs another agent, write the ask in
+  `HANDOFF.md` under "Waiting on another agent".
 
 ## Access notes
 

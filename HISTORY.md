@@ -1,5 +1,17 @@
 # HISTORY — axeumai.com
 
+## 2026-12-29: agent instructions rewritten
+
+- `CLAUDE.md` cut from 236 lines to a short set of current rules, in the same form as the other
+  Axeum agents. Detail moved to `.claude/rules/`, older items to `docs/BACKLOG.md`, and the old
+  file is kept word for word in `CLAUDE-ARCHIVE.md`. The brand section was left unchanged so
+  pull requests 4 and 5 still merge.
+- Corrected: the agent's identity (ACT-0174, not "MKT"), HOP steps this repo can't do, the
+  retired `actor.csv` and login-only registry checks, and the nitro note (a missing pin now
+  fails the build). `HANDOFF.md`, `MEMORY.md` and `README.md` had the same stale lines and
+  were fixed.
+- No site code, settings or hooks changed.
+
 ## 2026-12-28 — Brand Identity v4.0 applied
 
 - Re-skin only: tokens, type, buttons, plates, lockups, favicon, touch icon, share image
