@@ -78,45 +78,45 @@ bun install          bunx tsc --noEmit       bun run build       bun run dev
 
 There is **no database**, no Supabase, and there must not be. The contact form emails Axeum and stores nothing.
 
-## BRAND IDENTITY v4.0 (COM-007 v4.0.0, applied 2026-12-28)
+## BRAND IDENTITY v3.1 (COM-007 v3.1.0, applied 2026-12-01, `5d9a0aa`)
 
-Ratified by the CEO 2026-12-28 (UTC). Canon: `axeum-docs/commercial/com-007-brand-identity.md`.
-If anything here disagrees with that file, the file wins (until the v4.0.0 amendment merges
-there, it still reads v3.1.4 and v4.0 governs this site).
+Canon: `axeum-docs/commercial/com-007-brand-identity.md` §03–§05. If anything here
+disagrees with that file, the file wins.
 
-- **One design, two fields.** Porcelain `#F4F6F9` leads; Obsidian `#0B101D`
-  (`.on-obsidian`, was `.on-slate`) is the footer and the dark bands.
-- **Tokens live in `src/styles.css`.** `.on-obsidian` and `.on-oxide` re-scope the
-  semantic tokens. `text-copper` is Copper Ink on light and Satin Sand on dark.
-- **Buttons:** primary is `btn-platinum` (Liquid Platinum, Ink text), secondary is
-  `btn-steel`. Copper-metal buttons belong to axeumFLOW only.
-- **Materials:** `plate`, `plate-aluminium`, `plaque`, `plate-dark` (10–12px radius) and
-  `well` (2px). Gradients are only these materials and the Conductor's Line, never
-  decoration. No background grid. Cyan is not a UI colour.
-- **Oxide is for receipt state and telemetry only**, never marketing copy. State colours
-  (RAT-038) appear only there, always with a glyph and a label.
-- **The wordmark and descriptor are artwork, never live text.** Masters come from
-  `AXEUM_Identity_Assets_v4.0.1.zip`. The `_screen.svg` files are the same artwork with
-  the specular Conductor's Line, for screen use. Do not redraw them.
-- **Type:** Inter (headlines 700; `type-h1` is uppercase, H2 and below sentence case) and
-  JetBrains Mono (eyebrows, data). Cormorant is only in the wordmark artwork and the seal
-  monogram. IBM Plex is retired.
-- **Copy:** "architected to FRE 902(13)/(14)", never "self-authenticating". Never
-  "third-party witness". ARI means Atomic Receipt Infrastructure; ERI is retired.
-  `terms.tsx` still lists "ERI™" because that application is still pending, a
-  legal-text change, not ours.
-- **Static legal pages** (`public/hipaa-notice.html`, `public/acceptable-use.html`) carry
-  their own copy of the tokens; restyle them with the site.
-- **Not built:** the telemetry strip, the hero film, market loops, receipt ticker and
-  the Atomic Proof Cube. The Entra/Teams files in `public/branding/` still carry the old
-  palette (consumed externally).
-- **Sister surface:** `verify.axeumai.com` (repo `axeum-verify`, Technology's) moved to
-  v4.0 at the same time.
+- **White leads.** The site ground is Architectural White `#F5F5F7`; the footer and
+  the "Running Today" / "Universes" bands are Nocturne Slate (`.on-slate`). The old
+  all-dark Oxide site is gone.
+- **Tokens live in `src/styles.css`.** Semantic tokens (`--background`, `--primary`,
+  `--copper`, `--cta` …) default to the light ground; `.on-slate` and `.on-oxide`
+  re-scope them. `text-copper` is Copper Ink on white and Satin Sand on dark.
+  `bg-cta text-cta-foreground` is the only CTA: Sovereign Copper fill, **Ink** text
+  (white on copper fails, 3.28:1).
+- **Oxide is for receipt state and telemetry only — never marketing copy.** Today
+  that is the hero receipt card. Receipt-state colours (Verification Green etc.)
+  appear only there, with a glyph and a label. The Green System never encodes
+  receipt state.
+- **The wordmark and descriptor are artwork, never live text.** Header and footer
+  use `public/branding/axeum-lockup-full_on-white_small.svg` and
+  `…_on-nocturne.svg` from `AXEUM_Identity_Assets_v3.1.zip` (OneDrive,
+  `_Axeum_Branding Guide Images`). Do not redraw them.
+- **Type:** IBM Plex Sans (headlines 600, −0.02em, sentence case; use `type-h1` /
+  `type-h2` / `type-h3`), IBM Plex Mono (eyebrows, data), Cormorant Garamond 600
+  only for wordmark, seal monogram and Roman numerals. Inter and JetBrains Mono are
+  retired.
+- **Copy:** never "third-party witness" (removed from `HonorSystem.tsx`). ARI means
+  Atomic Receipt Infrastructure; ERI is retired. `terms.tsx:102` still lists
+  "ERI™" because that application is still pending — a legal-text change, not ours.
+- **Not built:** the telemetry strip, the Atomic Proof Cube and the Sovereign Cube
+  hero from COM-007 §09. `public/branding/*` (Entra/Teams assets) and
+  `og-image.jpg` still carry the old palette.
+- **Sister surface:** `verify.axeumai.com` (repo `C:\Users\spisc\Projects\axeum-verify`,
+  Technology's) was brought to v3.1 from this seat on CEO instruction 2026-12-01.
 
 
-**Brand rulings to read with the block above** (checked 2026-12-29):
-- The block describes the live site. In axeum-docs, COM-007 on `main` still reads 3.1.4. Versions 4.0 and 4.1 are in its open pull request 81 (branch `claude/com-007-v4-0-0-brand-identity`), so read the file on that branch until it merges, and on `main` after that.
-- Version 4.1 (2026-12-29) makes polished copper the main button and brushed platinum the second. Pull requests 4 and 5 here carry that, with their own edits to the block above. Stephen has not approved publishing them, so the live site keeps platinum until he does. The line above about axeumFLOW and copper buttons is the 4.0 rule.
+**Brand rulings to read with the block above** (checked 2026-12-29, late evening):
+- The block describes the live site. Version 4.0 was live from 2026-12-27 to 2026-12-29. Stephen then asked for last week's site back and it was restored exactly (`0e9b71d`). He called the preview of the new home page a catastrophe, and the redesign is stopped. Don't restart it, or bring back any of 4.0 or 4.1, until he asks.
+- He was asked whether verify.axeumai.com, which still wears 4.0, should go back too. Check for his answer before you touch its look.
+- In axeum-docs, COM-007 on `main` still reads 3.1.4, which fits the live site. Versions 4.0 and 4.1 are only in its open pull request 81. If that merges, ask before you change this site to match.
 - "Execution Receipt" is retired wording. Say Receipt or Receipt of Record.
 - The receipt count is Stephen's to set: 1,128,144, measured as of 1 December 2026. Never restore 1,234,443 or round it up.
 
@@ -159,6 +159,6 @@ These load by themselves when you open a matching file. Read one yourself when t
 ## Next Session TODO
 Checked 2026-12-29. Remove an item when it is done.
 
-- **New home page and copper buttons:** pull requests 5 and 4. 5 contains 4, so if he approves 5, merge only 5. Both wait for Stephen's yes, because merging publishes. Neither was tested in Safari or with a real form send. When one merges, update the brand notes above.
+- **Pull requests 4 and 5** (copper buttons, new home page) are built on the 4.0 look he had taken down on 2026-12-29. Don't merge either one, and don't close them without him.
 - **Pull request 1** (Vercel Web Analytics, March 2026) edits `index.html`, `privacy.html` and `terms.html`, which no longer exist. It also adds tracking that the privacy policy doesn't name. Close it.
 - **Preview sites can't send the contact form:** its five settings exist for production and development, not preview. Expect a failed send there.

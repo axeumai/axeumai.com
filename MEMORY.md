@@ -21,10 +21,13 @@ the changelog is `HISTORY.md`.
 - **Advertising signals stay denied.** Even for visitors who accept analytics.
   Granting them is a privacy-policy change, not a code change.
 
-- **Brand Identity v4.0 is the design standard** (CEO-ratified 2026-12-28; COM-007
-  v4.0.0). Porcelain and Obsidian, Inter and JetBrains Mono, Liquid Platinum primary
-  button; Oxide is for receipt state only; the wordmark is artwork, never live text.
-  Detail in `CLAUDE.md` "BRAND IDENTITY v4.0".
+- **Brand Identity v3.1 is the design standard** (CEO, 2026-12-01; COM-007 v3.1.0).
+  White leads; Oxide is for receipt state and telemetry only; CTA is copper fill
+  with Ink text; wordmark/descriptor are artwork, never live text. Detail in
+  `CLAUDE.md` "BRAND IDENTITY v3.1". The file in `axeum-docs` wins over any chat
+  paste.
+- **Brand v4.0 was taken down at his word** (2026-12-29: "can you restore the site from last
+  week. everything looks like shit"). The site is back on v3.1. Don't bring 4.0 back unasked.
 - **"Execution Receipt" is retired wording.** ERI → ARI (Atomic Receipt
   Infrastructure) per DEF-001 v1.2.0; the object is a *Receipt* / *Receipt of
   Record*. EXECUTION RECEIPTS survives only as a pending trademark (serial

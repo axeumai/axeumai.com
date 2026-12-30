@@ -68,9 +68,9 @@ export function HowItWorks() {
           Sealed in hardware. Chained in public. Checkable by anyone.
         </h2>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s) => (
-            <article key={s.n} className="plate p-8">
+            <article key={s.n} className="bg-surface p-8">
               <span className="font-mono text-[0.7rem] text-copper">{s.n}</span>
               <h3 className="mt-4 type-h3 text-foreground">{s.t}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
@@ -78,7 +78,7 @@ export function HowItWorks() {
           ))}
         </div>
 
-        <p className="mt-10 text-xl font-bold leading-snug tracking-tight text-copper sm:text-2xl">
+        <p className="mt-10 text-xl font-semibold leading-snug tracking-tight text-copper sm:text-2xl">
           We call this the Witness Inversion.
         </p>
 
@@ -100,9 +100,9 @@ export function Engage() {
         <p className="eyebrow">Ways to Engage</p>
         <h2 className="mt-6 max-w-3xl type-h2">Three motions. One record.</h2>
 
-        <div className="mt-14 space-y-4">
+        <div className="mt-14 space-y-px bg-border">
           {MOTIONS.map((m) => (
-            <article key={m.title} className="plate p-8 sm:p-10">
+            <article key={m.title} className="bg-surface p-8 sm:p-10">
               <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
                 <div>
                   <p className="eyebrow text-copper">{m.kicker}</p>
@@ -124,7 +124,7 @@ export function Engage() {
           ))}
         </div>
 
-        <p className="mt-12 max-w-3xl text-xl font-bold leading-snug tracking-tight text-foreground sm:text-2xl">
+        <p className="mt-12 max-w-3xl text-xl font-medium leading-snug tracking-tight text-foreground sm:text-2xl">
           One principle prices all of it: the actor pays almost nothing to be witnessed; the relying
           party pays for the right to rely.
         </p>
@@ -148,26 +148,26 @@ export function Engage() {
 
 export function RunningToday() {
   return (
-    <section id="running-today" className="on-obsidian relative overflow-hidden">
+    <section id="running-today" className="on-slate relative overflow-hidden">
       <img
         src={registry}
         alt="A dark data center corridor lined with racks"
         width={1600}
         height={912}
         loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover opacity-60"
+        className="absolute inset-0 h-full w-full object-cover opacity-20"
       />
       <div
         className="absolute inset-0"
         style={{
-          background: "linear-gradient(90deg, rgb(11 16 29 / 96%) 0%, rgb(11 16 29 / 45%) 100%)",
+          background: "linear-gradient(90deg, rgb(38 45 51 / 95%) 0%, rgb(38 45 51 / 72%) 100%)",
         }}
       />
       <div className="shell relative py-24">
         <p className="eyebrow">Running Today</p>
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
-            <p className="font-mono text-5xl font-medium tabular-nums tracking-[-0.04em] text-foreground sm:text-7xl">
+            <p className="text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">
               1,128,144
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
@@ -184,7 +184,7 @@ export function RunningToday() {
               href="https://verify.axeumai.com/RCP-mt05uoxo-6340c2af44b9f5ed"
               target="_blank"
               rel="noreferrer"
-              className="btn-platinum group mt-8 px-5 py-3"
+              className="group mt-8 inline-flex items-center gap-2 bg-cta px-5 py-3 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-cta-foreground transition-opacity hover:opacity-90"
             >
               Verify a production receipt
               <span aria-hidden className="transition-transform group-hover:translate-x-0.5">

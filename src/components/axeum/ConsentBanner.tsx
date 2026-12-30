@@ -71,14 +71,14 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={() => choose("denied")}
-            className="btn-steel min-h-11 px-5 py-3"
+            className="inline-flex min-h-11 items-center border border-border px-5 py-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={() => choose("granted")}
-            className="btn-platinum min-h-11 px-5 py-3"
+            className="inline-flex min-h-11 items-center bg-cta px-5 py-3 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-cta-foreground transition-opacity hover:opacity-90"
           >
             Accept analytics
           </button>

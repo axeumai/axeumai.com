@@ -1,16 +1,15 @@
 # HANDOFF — axeumai.com
 
-**Last session of site work:** 2026-12-27, Brand Identity v4.0 (`2fd0dab`), live. The session
-before that ran 2026-12-01 to 2026-12-09. The v3.1 notes below are history.
-**2026-12-29:** only the agent's instructions were rewritten. No site code changed.
-On Stephen's computer `.claude/settings.json` may show as modified. It is not this agent's
-change: do not commit it.
+**2026-12-29, evening:** Stephen asked for last week's site back. Brand v4.0 (`2fd0dab`, live since
+2026-12-27) was taken out in `0e9b71d`, and axeumai.com is again exactly the version of `b03e097`,
+Brand Identity v3.1. The same evening the agent's instructions were rewritten; no site code changed.
+On his computer `.claude/settings.json` may show as modified. It is not this agent's change: do
+not commit it.
 
 ## First action for the next session
 
-Look at the open pull requests, then do what he asked. The new home page (pull request 5,
-which contains pull request 4) waits for his yes before it goes live. Do **not** open with an
-audit. Health check:
+Do what he asked. The redesign is stopped: don't restart it or merge pull requests 4 and 5. Do
+**not** open with an audit. Health check:
 
 ```sh
 curl -s https://axeumai.com/ -o /dev/null -w "%{http_code}\n"
@@ -19,7 +18,7 @@ curl -s https://verify.axeumai.com/ -o /dev/null -w "%{http_code}\n"
 
 ## Read first
 
-1. `CLAUDE.md` — especially the **BRAND IDENTITY v4.0** section.
+1. `CLAUDE.md` — especially the **BRAND IDENTITY v3.1** section and the rulings under it.
 2. `MEMORY.md` — "Decisions that are settled" (brand, Execution Receipt retired,
    receipt count is the CEO's, verify repo in scope).
 3. `axeum-docs/commercial/com-007-brand-identity.md` §03–§05 and §09 — the file wins
@@ -52,9 +51,9 @@ who, what and why in this section.
 | 4 | `terms.tsx` lists "ERI™" and "Execution Receipts™" | **Stephen's.** Legal text, not an engineering edit. He handles the trademarks himself. |
 | 5 | Failed verification uses Gap Red on verify | **OPEN — CEO/canon ruling.** RAT-038 has no "verification failed" state; Gap Red is the closest Oxide-safe colour, used provisionally. |
 | 6 | Cover-seal previews sit inside the Oxide well on verify | **OPEN — design call.** Seals carry their own slate/white grounds; schema says no copper/marketing inside a well. |
-| 7 | Not built from COM-007 v4.0 | Pull request 5 builds the moving city header and the receipt ticker. Still not built: market loops, telemetry strip, Atomic Proof Cube. |
-| 8 | Entra/Teams files in `public/branding/` still old palette | **DEFERRED.** Consumed externally by Entra. |
-| 9 | Consent banner Reject/Accept weighting | **DEFERRED — CEO.** Accept is the primary button; Decline is the secondary one. Unchanged decision. |
+| 7 | Not built from COM-007 §09 | **DEFERRED.** Telemetry strip, Atomic Proof Cube, Sovereign Cube hero. |
+| 8 | `public/branding/*` (Entra/Teams assets) and `og-image.jpg` still old palette | **DEFERRED.** Entra consumes the first set externally; og-image cannot be regenerated from artwork here. |
+| 9 | Consent banner Reject/Accept weighting | **DEFERRED — CEO.** Accept is now the copper CTA; Decline is an outlined button. Unchanged decision. |
 | 10 | GA4 receiving data | **UNVERIFIABLE** from here (GA UI only). |
 | 11 | Vercel preview settings for the contact form | **Still missing**, checked in Vercel 2026-12-29. A form send from a preview site fails. The command line needs a person at the keyboard; try the Vercel connector. |
 | 12 | Draft PR #1 "Install Vercel Web Analytics" (opened 2026-03-31) | Edits pages that no longer exist and adds tracking the privacy policy doesn't name. Close it. |

@@ -29,11 +29,10 @@ that Vercel cannot run. `scripts/check-nitro-preset.mjs` fails the build if the 
 
 ## Brand
 
-The site follows Brand Identity v4.0: Porcelain leads, Obsidian is the dark field, Inter and
-JetBrains Mono type, a Liquid Platinum main button, lockup artwork in `public/branding/`.
-Design tokens are in `src/styles.css`; `.on-obsidian` and `.on-oxide` scope the dark grounds.
-Oxide is reserved for receipt state and telemetry, never marketing copy. `CLAUDE.md` has the
-rules and any pending change.
+The site follows Brand Identity v3.1: white leads, slate is the dark field, IBM Plex type, a
+copper main button with dark text, lockup artwork in `public/branding/`. Design tokens are in
+`src/styles.css`; `.on-slate` and `.on-oxide` scope the dark grounds. Oxide is reserved for
+receipt state and telemetry, never marketing copy. `CLAUDE.md` has the rules.
 
 ## Routes
 
