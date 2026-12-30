@@ -6,9 +6,6 @@ live (verified 200, Plex served, consent default before GTM loader). Only
 `.claude/settings.json` is modified in the working tree — **not mine, not
 committed, leave it.** Sister repo `axeum-verify` is also clean and live.
 
-**2026-12-28:** Brand Identity v4.0 supersedes v3.1 on this site and on verify; see
-`CLAUDE.md` and `HISTORY.md`. The v3.1 notes below are history.
-
 ## First action for the next session
 
 Ask the CEO what he wants worked on. Do **not** open with an audit. Health check:
@@ -20,7 +17,7 @@ curl -s https://verify.axeumai.com/ -o /dev/null -w "%{http_code}\n"
 
 ## Read first
 
-1. `CLAUDE.md` — especially the **BRAND IDENTITY v4.0** section.
+1. `CLAUDE.md` — especially the new **BRAND IDENTITY v3.1** section.
 2. `MEMORY.md` — "Decisions that are settled" (brand, Execution Receipt retired,
    receipt count is the CEO's, verify repo in scope).
 3. `axeum-docs/commercial/com-007-brand-identity.md` §03–§05 and §09 — the file wins
@@ -54,9 +51,9 @@ Technology to Operations; both are the axeum-docs seat's / CEO's, not this repo'
 | 4 | `terms.tsx:102` lists "ERI™" | **DEFERRED — CEO / Law.** The ERI application is pending (response due 2026-12-26). Legal text, not an engineering edit. |
 | 5 | Failed verification uses Gap Red on verify | **OPEN — CEO/canon ruling.** RAT-038 has no "verification failed" state; Gap Red is the closest Oxide-safe colour, used provisionally. |
 | 6 | Cover-seal previews sit inside the Oxide well on verify | **OPEN — design call.** Seals carry their own slate/white grounds; schema says no copper/marketing inside a well. |
-| 7 | Not built from COM-007 v4.0 | **DEFERRED.** Hero film, market loops, receipt ticker, telemetry strip, Atomic Proof Cube: the later redesign. |
-| 8 | Entra/Teams files in `public/branding/` still old palette | **DEFERRED.** Consumed externally by Entra. |
-| 9 | Consent banner Reject/Accept weighting | **DEFERRED — CEO.** Accept is the primary button; Decline is the secondary one. Unchanged decision. |
+| 7 | Not built from COM-007 §09 | **DEFERRED.** Telemetry strip, Atomic Proof Cube, Sovereign Cube hero. |
+| 8 | `public/branding/*` (Entra/Teams assets) and `og-image.jpg` still old palette | **DEFERRED.** Entra consumes the first set externally; og-image cannot be regenerated from artwork here. |
+| 9 | Consent banner Reject/Accept weighting | **DEFERRED — CEO.** Accept is now the copper CTA; Decline is an outlined button. Unchanged decision. |
 | 10 | GA4 receiving data | **UNVERIFIABLE** from here (GA UI only). |
 | 11 | Vercel preview-scope env vars | **BLOCKED** (CLI needs interactive branch prompt). |
 | 12 | Draft PR #1 "Install Vercel Web Analytics" (opened 2026-03-31) | Not mine. Open draft, untouched. |

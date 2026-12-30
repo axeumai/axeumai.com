@@ -62,7 +62,7 @@ export function HonorSystem() {
               <li key={r.k} className="flex gap-6 py-5">
                 <span className="font-mono text-[0.72rem] text-copper">{r.k}</span>
                 <div>
-                  <p className="font-semibold text-foreground">{r.t}</p>
+                  <p className="font-medium text-foreground">{r.t}</p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{r.d}</p>
                 </div>
               </li>
@@ -71,18 +71,20 @@ export function HonorSystem() {
         </div>
 
         <p className="eyebrow mt-20">What that costs, every day</p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-8 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
           {COSTS.map((c) => (
-            <article key={c.title} className="plate p-8">
+            <article key={c.title} className="bg-surface p-8">
               <h3 className="type-h3 text-foreground">{c.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
             </article>
           ))}
         </div>
 
-        <div className="plate-aluminium relative mt-12 overflow-hidden p-8 pl-12 sm:p-10 sm:pl-14">
-          <span aria-hidden className="copper-bar absolute inset-y-0 left-0 w-2.5" />
-          <p className="text-xl font-bold leading-snug tracking-tight text-foreground sm:text-2xl">
+        <div
+          className="mt-12 border-l-2 p-8 sm:p-10"
+          style={{ borderColor: "var(--color-copper-line)", background: "var(--color-muted)" }}
+        >
+          <p className="text-xl font-medium leading-snug tracking-tight text-foreground sm:text-2xl">
             Liability without attribution is uninsurable.
           </p>
           <p className="mt-3 text-base text-muted-foreground">
@@ -157,7 +159,7 @@ export function Definition() {
           <ul className="mt-6 divide-y divide-border border-y border-border">
             {NOTS.map((n) => (
               <li key={n.t} className="py-5">
-                <p className="font-semibold text-foreground">{n.t}</p>
+                <p className="font-medium text-foreground">{n.t}</p>
                 {n.d ? (
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{n.d}</p>
                 ) : null}

@@ -99,40 +99,39 @@ bun install          bunx tsc --noEmit       bun run build       bun run dev
 There is **no database**. There is no Supabase, and there must not be — see
 "Inherited scaffolding" below.
 
-## BRAND IDENTITY v4.0 (COM-007 v4.0.0, applied 2026-12-28)
+## BRAND IDENTITY v3.1 (COM-007 v3.1.0, applied 2026-12-01, `5d9a0aa`)
 
-Ratified by the CEO 2026-12-28 (UTC). Canon: `axeum-docs/commercial/com-007-brand-identity.md`.
-If anything here disagrees with that file, the file wins (until the v4.0.0 amendment merges
-there, it still reads v3.1.4 and v4.0 governs this site).
+Canon: `axeum-docs/commercial/com-007-brand-identity.md` §03–§05. If anything here
+disagrees with that file, the file wins.
 
-- **One design, two fields.** Porcelain `#F4F6F9` leads; Obsidian `#0B101D`
-  (`.on-obsidian`, was `.on-slate`) is the footer and the dark bands.
-- **Tokens live in `src/styles.css`.** `.on-obsidian` and `.on-oxide` re-scope the
-  semantic tokens. `text-copper` is Copper Ink on light and Satin Sand on dark.
-- **Buttons:** primary is `btn-platinum` (Liquid Platinum, Ink text), secondary is
-  `btn-steel`. Copper-metal buttons belong to axeumFLOW only.
-- **Materials:** `plate`, `plate-aluminium`, `plaque`, `plate-dark` (10–12px radius) and
-  `well` (2px). Gradients are only these materials and the Conductor's Line, never
-  decoration. No background grid. Cyan is not a UI colour.
-- **Oxide is for receipt state and telemetry only**, never marketing copy. State colours
-  (RAT-038) appear only there, always with a glyph and a label.
-- **The wordmark and descriptor are artwork, never live text.** Masters come from
-  `AXEUM_Identity_Assets_v4.0.1.zip`. The `_screen.svg` files are the same artwork with
-  the specular Conductor's Line, for screen use. Do not redraw them.
-- **Type:** Inter (headlines 700; `type-h1` is uppercase, H2 and below sentence case) and
-  JetBrains Mono (eyebrows, data). Cormorant is only in the wordmark artwork and the seal
-  monogram. IBM Plex is retired.
-- **Copy:** "architected to FRE 902(13)/(14)", never "self-authenticating". Never
-  "third-party witness". ARI means Atomic Receipt Infrastructure; ERI is retired.
-  `terms.tsx` still lists "ERI™" because that application is still pending, a
-  legal-text change, not ours.
-- **Static legal pages** (`public/hipaa-notice.html`, `public/acceptable-use.html`) carry
-  their own copy of the tokens; restyle them with the site.
-- **Not built:** the telemetry strip, the hero film, market loops, receipt ticker and
-  the Atomic Proof Cube. The Entra/Teams files in `public/branding/` still carry the old
-  palette (consumed externally).
-- **Sister surface:** `verify.axeumai.com` (repo `axeum-verify`, Technology's) moved to
-  v4.0 at the same time.
+- **White leads.** The site ground is Architectural White `#F5F5F7`; the footer and
+  the "Running Today" / "Universes" bands are Nocturne Slate (`.on-slate`). The old
+  all-dark Oxide site is gone.
+- **Tokens live in `src/styles.css`.** Semantic tokens (`--background`, `--primary`,
+  `--copper`, `--cta` …) default to the light ground; `.on-slate` and `.on-oxide`
+  re-scope them. `text-copper` is Copper Ink on white and Satin Sand on dark.
+  `bg-cta text-cta-foreground` is the only CTA: Sovereign Copper fill, **Ink** text
+  (white on copper fails, 3.28:1).
+- **Oxide is for receipt state and telemetry only — never marketing copy.** Today
+  that is the hero receipt card. Receipt-state colours (Verification Green etc.)
+  appear only there, with a glyph and a label. The Green System never encodes
+  receipt state.
+- **The wordmark and descriptor are artwork, never live text.** Header and footer
+  use `public/branding/axeum-lockup-full_on-white_small.svg` and
+  `…_on-nocturne.svg` from `AXEUM_Identity_Assets_v3.1.zip` (OneDrive,
+  `_Axeum_Branding Guide Images`). Do not redraw them.
+- **Type:** IBM Plex Sans (headlines 600, −0.02em, sentence case; use `type-h1` /
+  `type-h2` / `type-h3`), IBM Plex Mono (eyebrows, data), Cormorant Garamond 600
+  only for wordmark, seal monogram and Roman numerals. Inter and JetBrains Mono are
+  retired.
+- **Copy:** never "third-party witness" (removed from `HonorSystem.tsx`). ARI means
+  Atomic Receipt Infrastructure; ERI is retired. `terms.tsx:102` still lists
+  "ERI™" because that application is still pending — a legal-text change, not ours.
+- **Not built:** the telemetry strip, the Atomic Proof Cube and the Sovereign Cube
+  hero from COM-007 §09. `public/branding/*` (Entra/Teams assets) and
+  `og-image.jpg` still carry the old palette.
+- **Sister surface:** `verify.axeumai.com` (repo `C:\Users\spisc\Projects\axeum-verify`,
+  Technology's) was brought to v3.1 from this seat on CEO instruction 2026-12-01.
 
 ## THREE THINGS THAT BREAK SILENTLY
 

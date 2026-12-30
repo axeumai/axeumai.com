@@ -76,9 +76,9 @@ export function Market() {
             </p>
           </div>
 
-          <ul className="order-1 grid gap-4 lg:order-2">
+          <ul className="order-1 grid gap-px overflow-hidden border border-border bg-border lg:order-2">
             {ADJACENT.map((a) => (
-              <li key={a.t} className="flex flex-col plate gap-2 p-6 sm:flex-row sm:gap-8">
+              <li key={a.t} className="flex flex-col gap-2 bg-surface p-6 sm:flex-row sm:gap-8">
                 <span className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-copper sm:w-40 sm:shrink-0">
                   {a.t}
                 </span>
@@ -102,7 +102,7 @@ export function Market() {
                   <span
                     className={
                       isAXEUM
-                        ? "text-copper text-2xl font-bold tracking-tight sm:text-4xl"
+                        ? "text-copper text-2xl font-semibold tracking-tight sm:text-4xl"
                         : "type-h3 text-foreground sm:text-4xl"
                     }
                   >
@@ -132,20 +132,20 @@ export function Market() {
       </div>
 
       {/* Universes */}
-      <div className="on-obsidian relative mt-24 overflow-hidden">
+      <div className="on-slate relative mt-24 overflow-hidden">
         <img
           src={autonomy}
           alt="Night aerial view of automated infrastructure and machine-to-machine data corridors"
           width={1600}
           height={1008}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-60"
+          className="absolute inset-0 h-full w-full object-cover opacity-15"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgb(11 16 29 / 90%) 0%, rgb(11 16 29 / 62%) 100%)",
+              "linear-gradient(180deg, rgb(38 45 51 / 92%) 0%, rgb(38 45 51 / 80%) 100%)",
           }}
         />
         <div className="shell relative py-24">
@@ -154,15 +154,15 @@ export function Market() {
             The autonomous economy is a condition, not a sector: consequential action executed by
             systems rather than authorized by people.
           </h2>
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
             {UNIVERSES.map((u) => (
-              <article key={u.n} className="plate-dark p-8">
+              <article key={u.n} className="bg-surface/90 p-8">
                 <span className="font-mono text-[0.7rem] text-copper">{u.n}</span>
                 <h3 className="mt-4 type-h3 text-foreground">{u.t}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{u.d}</p>
               </article>
             ))}
-            <div className="flex items-center p-8">
+            <div className="flex items-center bg-surface/70 p-8">
               <p className="text-base leading-relaxed text-foreground">
                 One registry, horizontal across all five — because the flaw is identical in each:{" "}
                 <span className="text-primary">
