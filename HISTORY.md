@@ -1,12 +1,5 @@
 # HISTORY — axeumai.com
 
-## 2026-12-28 — Brand Identity v4.0 applied
-
-- Re-skin only: tokens, type, buttons, plates, lockups, favicon, touch icon, share image
-  and both static legal pages. Copy, page order, form, consent and analytics unchanged.
-- The home page and legal pages were checked at 1440 and 390 px. The contact form send
-  was not exercised.
-
 ## 2026-12-04 → 2026-12-09 — Lint triage and HOP checks
 
 Actor: marketing-agent (MKT).
